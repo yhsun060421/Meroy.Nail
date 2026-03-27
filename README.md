@@ -1,4 +1,4 @@
-# Remotion AI 智能视频开发 完整保姆级教程
+# 基于 Remotion AI 智能视频开发的小程序宣传视频
 
 （Windows 专属 | 梯子适配 | 无超时报错 | AI Skills + 专业 UI 工作流）
 
