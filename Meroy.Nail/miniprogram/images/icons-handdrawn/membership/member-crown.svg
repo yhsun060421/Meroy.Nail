@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 皇冠主体 - 粉色 -->
+    <path d="M12 48 L12 32 L20 24 L32 32 L44 24 L52 32 L52 48 Z" 
+          stroke-width="3.0" fill="#FFB6C1" fill-opacity="0.9" />
+    
+    <!-- 皇冠内部填充 -->
+    <path d="M14 46 L14 33 L20 27 L32 34 L44 27 L50 33 L50 46 Z" 
+          fill="#FFC0CB" fill-opacity="0.7" stroke="none" />
+    
+    <!-- 三个尖顶 -->
+    <path d="M12 32 L20 16 L28 32" stroke-width="2.8" fill="#FFB6C1" fill-opacity="0.8" />
+    <path d="M28 32 L32 18 L36 32" stroke-width="2.8" fill="#FFB6C1" fill-opacity="0.8" />
+    <path d="M36 32 L44 16 L52 32" stroke-width="2.8" fill="#FFB6C1" fill-opacity="0.8" />
+    
+    <!-- 粉色宝石点缀 -->
+    <circle cx="20" cy="24" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="32" cy="20" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="44" cy="24" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    
+    <!-- 宝石白色高光 -->
+    <circle cx="18" cy="22" r="2" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    <circle cx="30" cy="18" r="2" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    <circle cx="42" cy="22" r="2" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <!-- 皇冠基座 -->
+    <rect x="10" y="46" width="44" height="6" rx="2" ry="2" 
+          stroke-width="3.0" fill="#FFB6C1" fill-opacity="0.8" />
+    
+    <!-- 顶部高光装饰 -->
+    <ellipse cx="32" cy="22" rx="12" ry="4" fill="#FFFFFF" fill-opacity="0.3" stroke="none" />
+    
+    <!-- 侧边粉色装饰点缀点 -->
+    <circle cx="14" cy="38" r="3" fill="#FF69B4" stroke="none" />
+    <circle cx="50" cy="38" r="3" fill="#FF69B4" stroke="none" />
+  </g>
+</svg>

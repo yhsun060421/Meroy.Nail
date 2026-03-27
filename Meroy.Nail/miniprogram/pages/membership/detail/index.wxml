@@ -1,0 +1,132 @@
+<!--membership/detail/index.wxml - 会员详情页 - 弥散渐变风格-->
+<view class="membership-detail-container">
+
+  <!-- 会员卡片 -->
+  <view class="membership-card animate-slide-up" wx:if="{{membershipData}}">
+    <!-- 会员类型头部 -->
+    <view class="card-header" style="background: {{membershipData.color}}">
+      <image class="crown-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" />
+      <text class="membership-type">{{membershipData.typeName}}</text>
+      <view class="status-badge {{membershipData.status === 'active' ? 'active' : 'inactive'}}">
+        <text>{{membershipData.status === 'active' ? '生效中' : '未开通'}}</text>
+      </view>
+    </view>
+
+    <view class="card-content">
+      <!-- 会员时间 -->
+      <view class="time-section">
+        <view class="time-item-card card-gradient">
+          <image class="time-icon" src="/images/icons-handdrawn/functional/func-calendar.svg" mode="aspectFit" />
+          <view class="time-info">
+            <text class="time-label">开通时间</text>
+            <text class="time-value">{{membershipData.startTime || '--'}}</text>
+          </view>
+        </view>
+        <view class="time-item-card card-gradient">
+          <image class="time-icon" src="/images/icons-handdrawn/functional/func-calendar.svg" mode="aspectFit" />
+          <view class="time-info">
+            <text class="time-label">到期时间</text>
+            <text class="time-value expire">{{membershipData.endTime || '--'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 权益列表 -->
+      <view class="benefits-section">
+        <view class="section-title">
+          <image class="title-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+          <text>会员权益</text>
+        </view>
+        <view class="benefits-list">
+          <view
+            class="benefit-item-card card-gradient"
+            wx:for="{{membershipData.benefits}}"
+            wx:key="category"
+          >
+            <view class="benefit-header">
+              <view class="benefit-title-row">
+                <image class="benefit-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+                <text class="benefit-title">{{item.title}}</text>
+              </view>
+              <text class="benefit-count" wx:if="{{item.count !== undefined}}">
+                {{remainingBenefits[item.category] || 0}}/{{item.count}} {{item.unit}}
+              </text>
+            </view>
+            <text class="benefit-desc">{{item.description}}</text>
+
+            <!-- 进度条 -->
+            <view class="benefit-progress" wx:if="{{item.count !== undefined}}">
+              <view class="progress-container">
+                <view
+                  class="progress-bar"
+                  style="width: {{item.count > 0 ? ((remainingBenefits[item.category] || 0) / item.count * 100) : 0}}%"
+                ></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="action-buttons" wx:if="{{membershipData.status === 'active'}}">
+        <button class="action-btn primary btn-gradient-primary" catchtap="renewMembership">
+          <image class="btn-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+          <text>续费会员</text>
+        </button>
+        <button class="action-btn secondary btn-gradient-secondary" catchtap="viewUsageHistory">
+          <image class="btn-icon" src="/images/icons-handdrawn/communication/comm-book.svg" mode="aspectFit" />
+          <text>使用记录</text>
+        </button>
+      </view>
+      <view class="action-buttons" wx:else>
+        <button class="action-btn primary btn-gradient-primary" catchtap="openMembership">
+          <image class="btn-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" />
+          <text>立即开通</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未开通会员 -->
+  <view class="no-membership animate-slide-up" wx:else>
+    <view class="empty-card card-gradient">
+      <image class="empty-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" />
+      <text class="empty-title">开通会员，享受专属权益</text>
+      <text class="empty-desc">成为会员，免费美甲、优先预约等多重特权等你来享</text>
+      <button class="open-btn btn-gradient-primary" catchtap="openMembership">
+        立即开通
+      </button>
+    </view>
+  </view>
+
+  <!-- 使用记录弹窗 -->
+  <view class="usage-history-modal modal-mask" wx:if="{{showHistory}}" catchtap="closeHistory">
+    <view class="modal-content animate-scale-in" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">使用记录</text>
+        <button class="modal-close-btn" catchtap="closeHistory">×</button>
+      </view>
+      <view class="modal-body">
+        <scroll-view scroll-y class="history-list">
+          <view class="history-item" wx:for="{{usageHistory}}" wx:key="index">
+            <view class="history-header">
+              <text class="history-title">{{item.description}}</text>
+              <text class="history-time">{{item.timestamp}}</text>
+            </view>
+            <view class="history-detail" wx:if="{{item.action}}">
+              <view class="history-action {{item.action === 'used' ? 'used' : 'add'}}">
+                <text>{{item.action === 'used' ? '使用' : item.action === 'add' ? '增加' : '扣减'}}</text>
+              </view>
+              <text class="history-count">{{item.count}} 次</text>
+            </view>
+          </view>
+          <view class="empty-history" wx:if="{{usageHistory.length === 0}}">
+            <image class="empty-history-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+            <text>暂无使用记录</text>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+  </view>
+
+</view>

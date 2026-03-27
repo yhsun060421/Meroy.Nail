@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+    <linearGradient id="eraserGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 铅笔主体 (旋转45度) - 浅灰色木质色 -->
+    <g transform="rotate(45 32 32)">
+      <!-- 铅笔杆 -->
+      <rect x="20" y="10" width="12" height="32" rx="1" ry="1" 
+            stroke-width="3.0" fill="#F5F5F5" />
+      
+      <!-- 铅笔尖 -->
+      <path d="M20 42 L26 54 L32 42 Z" 
+            stroke-width="2.8" fill="#E0E0E0" />
+      
+      <!-- 铅笔芯 -->
+      <path d="M25 48 L26 54 L27 48 Z" fill="#333333" stroke="none" />
+      
+      <!-- 橡皮擦 - 粉色点缀（唯一较大粉色区域） -->
+      <rect x="20" y="4" width="12" height="6" rx="1" ry="1" 
+            stroke-width="2.5" fill="url(#eraserGradient)" />
+      
+      <!-- 金属箍 -->
+      <rect x="20" y="8" width="12" height="3" 
+            stroke-width="2.5" fill="none" />
+      
+      <!-- 橡皮擦高光 -->
+      <ellipse cx="26" cy="7" rx="4" ry="1.5" fill="#FFFFFF" fill-opacity="0.6" stroke="none" />
+    </g>
+    
+    <!-- 周围粉色装饰点缀点 -->
+    <circle cx="18" cy="46" r="3" fill="#FF69B4" stroke="#333333" stroke-width="2.0" />
+    <circle cx="46" cy="18" r="3" fill="#FF69B4" stroke="#333333" stroke-width="2.0" />
+    
+    <!-- 铅笔尾端装饰 -->
+    <circle cx="48" cy="48" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="48" cy="48" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+  </g>
+</svg>

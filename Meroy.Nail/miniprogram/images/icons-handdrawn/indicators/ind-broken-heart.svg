@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 左半心 - 浅粉色 -->
+    <path d="M30 54 C30 54 8 40 8 24 C8 16 14 10 20 10 C26 10 30 16 30 16 L30 54 Z" 
+          stroke-width="3.0" fill="#FFC0CB" fill-opacity="0.6" />
+    
+    <!-- 右半心 - 浅粉色 -->
+    <path d="M34 54 C34 54 56 40 56 24 C56 16 50 10 44 10 C38 10 34 16 34 16 L34 54 Z" 
+          stroke-width="3.0" fill="#FFC0CB" fill-opacity="0.6" />
+    
+    <!-- 裂缝 -->
+    <path d="M32 14 L30 26 L34 32 L30 40 L34 50" 
+          stroke-width="2.5" fill="none" />
+    
+    <!-- 裂缝粉色装饰点缀点 -->
+    <circle cx="32" cy="20" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.0" />
+    <circle cx="32" cy="20" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="31" cy="34" r="3" fill="#FFB6C1" stroke="#333333" stroke-width="2.0" />
+    <circle cx="31" cy="34" r="1" fill="#FFFFFF" fill-opacity="0.7" stroke="none" />
+    
+    <circle cx="33" cy="44" r="3" fill="#FFB6C1" stroke="#333333" stroke-width="2.0" />
+    <circle cx="33" cy="44" r="1" fill="#FFFFFF" fill-opacity="0.7" stroke="none" />
+    
+    <!-- 碎片粉色点缀 -->
+    <circle cx="26" cy="20" r="2" fill="#FF69B4" stroke="none" />
+    <circle cx="40" cy="20" r="2" fill="#FF69B4" stroke="none" />
+    <circle cx="22" cy="28" r="2" fill="#FFB6C1" stroke="none" />
+    <circle cx="44" cy="28" r="2" fill="#FFB6C1" stroke="none" />
+    <circle cx="24" cy="36" r="2" fill="#FF69B4" stroke="none" />
+    <circle cx="42" cy="36" r="2" fill="#FFB6C1" stroke="none" />
+    
+    <!-- 破碎边缘不规则效果 -->
+    <path d="M30 16 Q28 18 30 20" stroke-width="1.5" stroke-opacity="0.5" fill="none" />
+    <path d="M34 16 Q36 18 34 20" stroke-width="1.5" stroke-opacity="0.5" fill="none" />
+    <path d="M30 50 Q28 48 30 46" stroke-width="1.5" stroke-opacity="0.5" fill="none" />
+    <path d="M34 50 Q36 48 34 46" stroke-width="1.5" stroke-opacity="0.5" fill="none" />
+  </g>
+</svg>

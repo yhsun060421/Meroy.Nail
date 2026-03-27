@@ -1,0 +1,138 @@
+<!-- 会员页面 - 粉色弥散渐变风格 -->
+<view class="membership-container">
+  <!-- 粉色弥散背景装饰 -->
+  <view class="bg-decoration">
+    <view class="gradient-blob blob-1"></view>
+    <view class="gradient-blob blob-2"></view>
+    <view class="gradient-blob blob-3"></view>
+  </view>
+
+  <!-- 顶部标题区 -->
+  <view class="header-section">
+    <view class="header-content">
+      <text class="header-title">会员中心</text>
+      <text class="header-subtitle">选择您的会员套餐</text>
+    </view>
+  </view>
+
+  <!-- 加载骨架屏 -->
+  <view class="cards-section" wx:if="{{isLoading}}">
+    <view class="skeleton-card">
+      <view class="skeleton-header"></view>
+      <view class="skeleton-price"></view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-line short"></view>
+      <view class="skeleton-line"></view>
+      <view class="skeleton-btn"></view>
+    </view>
+  </view>
+
+  <!-- 会员卡片滑动区 -->
+  <view class="cards-section" wx:else>
+    <swiper
+      class="membership-swiper"
+      indicator-dots="{{true}}"
+      indicator-color="rgba(255, 107, 157, 0.3)"
+      indicator-active-color="#FF6B9D"
+      autoplay="{{false}}"
+      interval="{{5000}}"
+      duration="{{300}}"
+      current="{{currentCard}}"
+      bindchange="onCardChange"
+    >
+      <swiper-item wx:for="{{membershipTypes}}" wx:key="type">
+        <view class="membership-card card-{{item.type}}">
+          <!-- 卡片弥散背景装饰 -->
+          <view class="card-bg-decoration">
+            <view class="card-blob"></view>
+          </view>
+
+          <!-- 卡片顶部虚线装饰 -->
+          <view class="card-top-decoration">
+            <view class="dashed-line">
+              <view class="dash-item" wx:for="{{12}}" wx:key="index"></view>
+            </view>
+          </view>
+
+          <!-- 顶部：标签 + 名称 -->
+          <view class="card-header">
+            <view class="member-type">
+              <text class="type-name">{{item.name}}</text>
+            </view>
+            <view class="member-badge" wx:if="{{item.badge}}">
+              <text class="badge-text">{{item.badge}}</text>
+              <view class="badge-dot" wx:if="{{item.badge === 'Popular' || item.badge === 'Active'}}"></view>
+            </view>
+          </view>
+
+          <!-- 价格信息 -->
+          <view class="price-section">
+            <view class="current-price">
+              <text class="price-symbol">¥</text>
+              <text class="price-value">{{item.displayPrice || item.price}}</text>
+              <text class="price-period">/ {{item.period}}</text>
+            </view>
+            <view class="billing-note" wx:if="{{item.originalPrice}}">
+              <text class="note-text">原价 ¥{{item.originalPrice}}</text>
+            </view>
+            <view class="save-badge" wx:if="{{item.badge}}">
+              <text class="save-text">{{item.badge}}</text>
+            </view>
+          </view>
+
+          <!-- 描述文字 -->
+          <view class="description-section" wx:if="{{item.description}}">
+            <text class="description-text">{{item.description}}</text>
+          </view>
+
+          <!-- 权益列表 -->
+          <view class="benefits-section">
+            <view class="benefits-list">
+              <view
+                class="benefit-item {{benefit.included ? '' : 'disabled'}}"
+                wx:for="{{item.benefits}}"
+                wx:for-item="benefit"
+                wx:key="index"
+              >
+                <view class="benefit-icon {{benefit.included ? 'checked' : 'unchecked'}}">
+                  <text wx:if="{{benefit.included}}">✓</text>
+                  <text wx:else>✗</text>
+                </view>
+                <text class="benefit-text">{{benefit.text}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 操作按钮 -->
+          <view class="action-buttons">
+            <button
+              class="action-btn primary"
+              catchtap="handleSubscribe"
+              data-type="{{item.type}}"
+            >
+              {{item.price === 0 ? '开通会员' : '联系客服'}}
+            </button>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-section">
+    <view class="footer-tips">
+      <view class="tip-item">
+        <image class="tip-icon" src="/images/icons-handdrawn/functional/func-diamond.svg" mode="aspectFit" />
+        <text class="tip-text">联系客服微信_19921135575开通会员</text>
+      </view>
+      <view class="tip-item">
+        <image class="tip-icon" src="/images/icons-handdrawn/functional/func-refresh.svg" mode="aspectFit" />
+        <text class="tip-text">如有疑问请联系客服</text>
+      </view>
+      <view class="tip-item">
+        <image class="tip-icon" src="/images/icons-handdrawn/functional/func-chat.svg" mode="aspectFit" />
+        <text class="tip-text">最终解释权归本店所有</text>
+      </view>
+    </view>
+  </view>
+</view>

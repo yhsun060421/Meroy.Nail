@@ -1,0 +1,276 @@
+<!--home.wxml - 美甲预约小程序首页 - 弥散渐变风格-->
+<view class="home-container">
+
+  <!-- 顶部地址展示区 -->
+  <view class="address-section animate-slide-down">
+    <view class="address-card card-gradient">
+      <view class="address-header">
+        <view class="address-info">
+          <image class="location-icon" src="/images/icons-handdrawn/functional/func-location.svg" mode="aspectFit" />
+          <view class="address-text">
+            <text class="store-name">{{store.name}}</text>
+            <text class="store-address">{{store.address}}</text>
+          </view>
+        </view>
+        <view class="address-actions">
+          <view class="map-btn-rect-header" bindtap="openMap">
+            <image class="map-btn-icon" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+            <text class="map-btn-text">查看地图</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="business-status">
+        <view class="status-dot status-open"></view>
+        <text class="status-text">营业时间</text>
+        <text class="hours-text">{{store.businessHours}}</text>
+      </view>
+
+      <!-- 迷你地图预览 -->
+      <view class="mini-map" bindtap="openMap">
+        <map
+          class="store-map"
+          id="storeMap"
+          latitude="{{store.location.latitude || 31.0256}}"
+          longitude="{{store.location.longitude || 121.9189}}"
+          scale="15"
+          show-location="{{false}}"
+        >
+          <view class="map-center-marker">
+            <image class="marker-icon" src="/images/icons-handdrawn/functional/func-location.svg" mode="aspectFit" />
+          </view>
+        </map>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活动海报展示区 -->
+  <view class="poster-section animate-slide-up">
+    <view class="section-header">
+      <text class="section-title">精彩活动</text>
+      <text class="section-subtitle">限时优惠不容错过</text>
+    </view>
+
+    <!-- 使用swiper实现滑动切换 -->
+    <swiper 
+      class="poster-swiper" 
+      indicator-dots="{{posters.length > 1}}" 
+      indicator-color="rgba(255, 107, 157, 0.3)"
+      indicator-active-color="#FF6B9D"
+      autoplay="{{true}}" 
+      interval="{{5000}}" 
+      duration="{{300}}"
+      circular="{{true}}"
+    >
+      <swiper-item wx:for="{{posters}}" wx:key="_id">
+        <view class="poster-item" bindtap="previewPosterImage" data-url="{{item.imageUrl}}" data-urls="{{posterUrls}}">
+          <image class="poster-image" src="{{item.imageUrl}}" mode="aspectFill" />
+        </view>
+      </swiper-item>
+
+      <!-- 空状态 -->
+      <swiper-item wx:if="{{posters.length === 0}}">
+        <view class="poster-empty">
+          <image class="empty-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+          <text class="empty-text">暂无活动</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 预约日历展示区 -->
+  <view class="calendar-section animate-slide-up">
+    <view class="section-header">
+      <text class="section-title">在线预约</text>
+      <text class="section-subtitle">选择您的专属时间</text>
+    </view>
+
+    <view class="calendar-card card-gradient">
+      <!-- 日历头部 -->
+      <view class="calendar-header">
+        <view class="calendar-icon-wrapper">
+          <image class="calendar-icon" src="/images/icons-handdrawn/functional/func-calendar.svg" mode="aspectFit" />
+        </view>
+        <text class="calendar-title">{{year}}年{{month}}月</text>
+        <view class="nav-buttons">
+          <view class="nav-btn" bindtap="prevMonth">
+            <text>‹</text>
+          </view>
+          <view class="nav-btn" bindtap="nextMonth">
+            <text>›</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 星期标题 -->
+      <view class="calendar-weekdays">
+        <text class="weekday-item">日</text>
+        <text class="weekday-item">一</text>
+        <text class="weekday-item">二</text>
+        <text class="weekday-item">三</text>
+        <text class="weekday-item">四</text>
+        <text class="weekday-item">五</text>
+        <text class="weekday-item">六</text>
+      </view>
+
+      <!-- 日期网格 -->
+      <view class="calendar-days">
+        <view
+          wx:for="{{days}}"
+          wx:key="day"
+          class="day-item {{item.dateStr === selectedDate ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}} {{item.available && !item.disabled ? 'available' : ''}}"
+          bindtap="selectDate"
+          data-date="{{item.dateStr}}"
+        >
+          <text class="day-number">{{item.day}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间选择区域 - 点击日期后展开 -->
+    <view class="time-section {{selectedDate ? 'show' : ''}}" wx:if="{{selectedDate}}">
+      <view class="time-card card-gradient animate-slide-down">
+        <view class="selected-date-info">
+          <text class="selected-date-text">{{selectedDate}}</text>
+          <view class="date-status {{selectedDateAvailable ? 'available' : 'unavailable'}}">
+            <text>{{selectedDateAvailable ? '可预约' : '已约满'}}</text>
+          </view>
+        </view>
+
+        <!-- 时间段选择 -->
+        <view class="time-slots" wx:if="{{selectedDateAvailable}}">
+          <text class="time-title">选择时间段</text>
+          <view class="slots-grid">
+            <view
+              wx:for="{{timeSlots}}"
+              wx:key="time"
+              class="slot-item {{item.time === selectedTime ? 'selected' : ''}} {{!item.available ? 'disabled' : ''}}"
+              bindtap="selectTime"
+              data-time="{{item.time}}"
+              data-available="{{item.available}}"
+            >
+              <text class="slot-time">{{item.time}}</text>
+              <text class="slot-status" wx:if="{{!item.available}}">已约</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 联系信息 -->
+        <view class="contact-info" wx:if="{{selectedDateAvailable && selectedTime}}">
+          <text class="info-title">联系信息</text>
+          <input
+            class="contact-input input-gradient"
+            type="number"
+            placeholder="请输入联系电话"
+            bindinput="inputPhone"
+            value="{{customerPhone}}"
+          />
+          <textarea
+            class="contact-textarea input-gradient"
+            placeholder="备注信息（可选）"
+            bindinput="inputRemark"
+            value="{{customerRemark}}"
+          ></textarea>
+        </view>
+
+        <!-- 确认按钮 -->
+        <button
+          class="confirm-btn btn-gradient-primary"
+          wx:if="{{selectedDateAvailable && selectedTime && customerPhone}}"
+          bindtap="submitReservation"
+        >
+          确认预约
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 我的预约列表 -->
+  <view class="appointments-section" wx:if="{{isLoggedIn && myAppointments.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">我的预约</text>
+    </view>
+
+    <view class="appointment-list">
+      <view class="appointment-item card-gradient" wx:for="{{myAppointments}}" wx:key="_id">
+        <view class="appointment-date">
+          <text class="date-text">{{item.date}}</text>
+          <text class="time-text">{{item.timeSlot}}</text>
+        </view>
+
+        <view class="appointment-details">
+          <view class="detail-row">
+            <image class="detail-icon" src="/images/icons-handdrawn/functional/func-phone.svg" mode="aspectFit" />
+            <text class="detail-text">{{item.customerPhone}}</text>
+          </view>
+          <view class="detail-row" wx:if="{{item.customerRemark}}">
+            <text class="detail-text remark">{{item.customerRemark}}</text>
+          </view>
+        </view>
+
+        <view class="appointment-status status-{{item.status}}">
+          <text wx:if="{{item.status === 'confirmed'}}">已确认</text>
+          <text wx:elif="{{item.status === 'cancelled'}}">已取消</text>
+          <text wx:elif="{{item.status === 'cancel_requested'}}">申请取消中</text>
+          <text wx:else>待确认</text>
+        </view>
+
+        <view class="appointment-actions">
+          <button
+            class="action-btn btn-gradient-secondary"
+            wx:if="{{item.status === 'pending'}}"
+            bindtap="cancelAppointment"
+            data-id="{{item._id}}"
+            data-status="{{item.status}}"
+          >
+            取消预约
+          </button>
+          <button
+            class="action-btn btn-gradient-secondary"
+            wx:if="{{item.status === 'confirmed'}}"
+            bindtap="cancelAppointment"
+            data-id="{{item._id}}"
+            data-status="{{item.status}}"
+          >
+            申请取消
+          </button>
+          <view class="waiting-text" wx:if="{{item.status === 'cancel_requested'}}">
+            等待管理员确认
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录提示 -->
+  <view class="login-prompt" wx:if="{{!isLoggedIn}}">
+    <view class="login-card card-gradient">
+      <image class="login-icon" src="/images/icons-handdrawn/creative/create-palette.svg" mode="aspectFit" />
+      <text class="login-text">登录后即可预约</text>
+      <button class="login-btn btn-gradient-primary" bindtap="goToLogin">立即登录</button>
+    </view>
+  </view>
+
+</view>
+
+<!-- 门店选择器 -->
+<view class="store-selector modal-mask" wx:if="{{showStoreSelector}}" bindtap="hideStoreSelector">
+  <view class="selector-content animate-slide-up" catchtap="stopPropagation">
+    <view class="selector-header">
+      <text class="selector-title">选择门店</text>
+      <button class="selector-close-btn" bindtap="hideStoreSelector">×</button>
+    </view>
+    <scroll-view class="store-list" scroll-y>
+      <view
+        class="store-option {{store._id === item._id ? 'active' : ''}}"
+        wx:for="{{stores}}"
+        wx:key="_id"
+        bindtap="selectStore"
+        data-store="{{item}}"
+      >
+        <text class="option-name">{{item.name}}</text>
+        <text class="option-check" wx:if="{{store._id === item._id}}">✓</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

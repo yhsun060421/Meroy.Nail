@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+    <radialGradient id="liquidGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" style="stop-color:#FFB6C1;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#FF69B4;stop-opacity:0.7" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 瓶盖 - 深灰色 -->
+    <rect x="24" y="4" width="16" height="10" rx="3" ry="3" 
+          stroke-width="3.0" fill="#333333" fill-opacity="0.8" />
+    
+    <!-- 瓶盖装饰线 -->
+    <line x1="24" y1="9" x2="40" y2="9" stroke-width="2.0" stroke-opacity="0.4" />
+    
+    <!-- 瓶身 - 透明/白色 -->
+    <path d="M18 14 L18 54 Q18 58 22 58 L42 58 Q46 58 46 54 L46 14" 
+          stroke-width="3.0" fill="#FFFFFF" fill-opacity="0.3" />
+    
+    <!-- 瓶身液体 - 粉色（指甲油图标例外，允许较大粉色面积） -->
+    <path d="M20 18 L20 52 Q20 56 24 56 L40 56 Q44 56 44 52 L44 18 Z" 
+          fill="url(#liquidGlow)" fill-opacity="0.8" stroke="none" />
+    
+    <!-- 瓶身装饰线 -->
+    <line x1="18" y1="24" x2="46" y2="24" stroke-width="2.0" stroke-opacity="0.3" />
+    <line x1="18" y1="38" x2="46" y2="38" stroke-width="2.0" stroke-opacity="0.3" />
+    
+    <!-- 瓶身标签区域 -->
+    <rect x="22" y="28" width="20" height="12" rx="2" ry="2" 
+          fill="#FFFFFF" fill-opacity="0.5" stroke="none" />
+    
+    <!-- 标签粉色装饰点缀点 -->
+    <circle cx="26" cy="34" r="3" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.0" />
+    <circle cx="26" cy="34" r="1" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="38" cy="34" r="3" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.0" />
+    <circle cx="38" cy="34" r="1" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <!-- 瓶身透明质感效果 -->
+    <ellipse cx="28" cy="20" rx="6" ry="3" fill="#FFFFFF" fill-opacity="0.4" stroke="none" />
+    <ellipse cx="28" cy="48" rx="4" ry="8" fill="#FFFFFF" fill-opacity="0.2" stroke="none" />
+    
+    <!-- 瓶底装饰 -->
+    <ellipse cx="32" cy="56" rx="10" ry="2" fill="#FFB6C1" fill-opacity="0.3" stroke="none" />
+  </g>
+</svg>

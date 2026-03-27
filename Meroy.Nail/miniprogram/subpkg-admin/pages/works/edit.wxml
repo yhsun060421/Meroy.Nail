@@ -1,0 +1,75 @@
+<!-- pages/works/edit.wxml - 编辑作品页面 -->
+<view class="edit-page">
+  <!-- 顶部标题 -->
+  <view class="page-header">
+    <text class="page-title">编辑作品</text>
+  </view>
+
+  <!-- 编辑表单 -->
+  <view class="form-container">
+    <!-- 作品名称 -->
+    <view class="form-item">
+      <text class="form-label">作品名称 *</text>
+      <input class="form-input" placeholder="请输入作品名称" value="{{formData.name}}" bindinput="onNameInput" />
+    </view>
+
+    <!-- 分类选择（多选）- 使用微信原生checkbox模式 -->
+    <view class="form-item">
+      <text class="form-label">分类 *（可多选，最多3个）</text>
+      <view class="selected-count" wx:if="{{formData.selectedCategories.length > 0}}">
+        已选择 {{formData.selectedCategories.length}} 个分类
+      </view>
+
+      <!-- 微信原生 checkbox-group -->
+      <checkbox-group class="category-checkbox-group" bindchange="onCategoryChange">
+        <block wx:for="{{categories}}" wx:key="*this">
+          <view class="category-row">
+            <label class="category-label-wrap {{categoryCheckedState[item] ? 'checked' : ''}}">
+              <checkbox
+                class="category-checkbox"
+                value="{{item}}"
+                color="#FF69B4"
+              />
+              <view class="category-tag">
+                <text class="category-text">{{item}}</text>
+              </view>
+            </label>
+          </view>
+        </block>
+      </checkbox-group>
+    </view>
+
+    <!-- 描述 -->
+    <view class="form-item">
+      <text class="form-label">描述</text>
+      <textarea class="form-textarea" placeholder="请输入作品描述" value="{{formData.description}}" bindinput="onDescInput" maxlength="200" />
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-item">
+      <text class="form-label">作品图片 (最多9张)</text>
+      <view class="image-upload-area">
+        <!-- 已上传图片 -->
+        <view class="image-list">
+          <view class="image-item" wx:for="{{uploadedImages}}" wx:for-index="imgIndex" wx:key="*this">
+            <image class="uploaded-image" src="{{item}}" mode="aspectFill" />
+            <view class="delete-image" bindtap="deleteImage" data-index="{{imgIndex}}">✕</view>
+          </view>
+        </view>
+
+        <!-- 上传按钮 -->
+        <view class="upload-btn" wx:if="{{uploadedImages.length < 9}}" bindtap="chooseImage">
+          <text class="upload-icon">+</text>
+          <text>添加图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button class="cancel-btn" bindtap="goBack">取消</button>
+      <button class="submit-btn" bindtap="onSubmit">保存修改</button>
+    </view>
+  </view>
+
+</view>

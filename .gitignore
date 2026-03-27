@@ -1,7 +1,97 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencies
+node_modules/
+package-lock.json
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Build outputs
+dist/
+out/
+build/
+.remotion/
+
+# Environment files (contain sensitive API keys, tokens, secrets)
+.env
+.env.*
+.env.local
+.env.development
+.env.production
+*.env
+
+# WeChat Mini Program - Private configs (contain sensitive info)
+**/project.private.config.json
+**/project.config.json
+**/envList.js
+
+# App configurations with sensitive data
+**/appConfig.js
+**/constants.js
+**/miniprogram/config/
+
+# User authentication modules
+**/user/modules/auth.js
+**/user/modules/admin.js
+**/cloudfunctions/common/auth.js
+
+# Storage and logging utilities
+**/storage.js
+**/logger.js
+
+# Cloud Functions configs
+**/cloudfunctions/*/config.json
+**/cloudfunctions/*/package-lock.json
+
+# Base64 encoded files and sensitive media
+**/*_base64.txt
+**/*.base64
+**/background*.png
+**/hellokitty*.txt
+**/*.jpg
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+logs/
+
+# IDE specific
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Test and coverage
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Skills lock files
+skills-lock.json
+
+# Local development files
+*.local
+*.override
+
+# Remotion output videos
+preview/
+
+# Check scripts
+**/check_miniprogram.js

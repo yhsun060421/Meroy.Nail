@@ -1,0 +1,114 @@
+<view class="admin-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-title"><image class="inline-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" /> 管理员中心</view>
+    <text class="header-subtitle">欢迎使用管理系统</text>
+  </view>
+
+  <!-- 管理功能卡片 -->
+  <view class="admin-functions">
+    <!-- 预约管理 -->
+    <view class="function-card" catchtap="goToAppointments">
+      <view class="card-icon appointments">
+        <image class="icon-image" src="/images/icons-handdrawn/functional/func-reservation.svg" mode="aspectFit" />
+      </view>
+      <view class="card-info">
+        <text class="card-title">预约管理</text>
+        <text class="card-desc">管理客户预约信息</text>
+      </view>
+      <view class="card-badge" wx:if="{{pendingCount > 0}}">
+        <text class="badge-text">{{pendingCount}}</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 作品管理 -->
+    <view class="function-card" catchtap="goToWorks">
+      <view class="card-icon works">
+        <image class="icon-image" src="/images/icons-handdrawn/creative/create-palette.svg" mode="aspectFit" />
+      </view>
+      <view class="card-info">
+        <text class="card-title">作品管理</text>
+        <text class="card-desc">管理美甲作品展示</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 会员类型管理 -->
+    <view class="function-card" catchtap="goToMembershipTypes">
+      <view class="card-icon membership-types">
+        <text class="icon-text">⭐</text>
+      </view>
+      <view class="card-info">
+        <text class="card-title">会员类型管理</text>
+        <text class="card-desc">编辑会员卡片展示内容</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 用户管理 -->
+    <view class="function-card" catchtap="goToMembershipUsers">
+      <view class="card-icon users">
+        <image class="icon-image" src="/images/icons-handdrawn/communication/comm-chat.svg" mode="aspectFit" />
+      </view>
+      <view class="card-info">
+        <text class="card-title">用户管理</text>
+        <text class="card-desc">管理会员和用户信息</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 活动海报管理 -->
+    <view class="function-card" catchtap="goToPosters">
+      <view class="card-icon posters">
+        <image class="icon-image" src="/images/icons-handdrawn/functional/func-image.svg" mode="aspectFit" />
+      </view>
+      <view class="card-info">
+        <text class="card-title">活动海报</text>
+        <text class="card-desc">管理首页活动海报</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+
+    <!-- 价目表管理 -->
+    <view class="function-card" catchtap="goToPrices">
+      <view class="card-icon prices">
+        <image class="icon-image" src="/images/icons-handdrawn/functional/func-price-tag.svg" mode="aspectFit" />
+      </view>
+      <view class="card-info">
+        <text class="card-title">价目表</text>
+        <text class="card-desc">管理价目表图片</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stats-header">
+      <view class="stats-title">数据概览</view>
+      <view class="refresh-btn" catchtap="refreshData">
+        <image class="refresh-icon" src="/images/icons-handdrawn/functional/func-refresh.svg" mode="aspectFit" />
+        <text class="refresh-text">刷新</text>
+      </view>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalUsers || 0}}</text>
+        <text class="stat-label">总注册人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.totalMembers || 0}}</text>
+        <text class="stat-label">会员人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.pendingAppointments || 0}}</text>
+        <text class="stat-label">待处理预约</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{stats.cancelRequests || 0}}</text>
+        <text class="stat-label">取消申请</text>
+      </view>
+    </view>
+  </view>
+</view>

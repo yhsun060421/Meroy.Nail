@@ -1,0 +1,222 @@
+/* 管理员入口页面样式 */
+.admin-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE4E8 100%);
+}
+
+/* 页面头部 */
+.page-header {
+  background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
+  padding: 60rpx 30rpx 40rpx;
+  text-align: center;
+  color: white;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12rpx;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.header-subtitle {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 管理功能卡片 */
+.admin-functions {
+  padding: 30rpx;
+}
+
+.function-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 105, 180, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.function-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 8rpx rgba(255, 105, 180, 0.15);
+}
+
+.card-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon.appointments {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-icon.works {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.card-icon.membership-config {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.card-icon.users {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.card-icon.membership-types {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+.card-icon.posters {
+  background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+}
+
+.card-icon.prices {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.icon-image {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.icon-text {
+  font-size: 48rpx;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.card-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.card-badge {
+  position: absolute;
+  top: 20rpx;
+  right: 60rpx;
+  background: #FF4444;
+  border-radius: 20rpx;
+  padding: 4rpx 12rpx;
+  min-width: 32rpx;
+  text-align: center;
+}
+
+.badge-text {
+  font-size: 20rpx;
+  color: white;
+  font-weight: 600;
+}
+
+.card-arrow {
+  font-size: 48rpx;
+  color: #ddd;
+  font-weight: 300;
+}
+
+/* 统计信息 */
+.stats-section {
+  margin: 0 30rpx 30rpx;
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 105, 180, 0.1);
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 12rpx;
+  border-bottom: 2rpx solid #FF69B4;
+}
+
+.stats-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 20rpx;
+  background: linear-gradient(135deg, #FFF5F7 0%, #FFE4E8 100%);
+  border-radius: 20rpx;
+  border: 2rpx solid #FF69B4;
+}
+
+.refresh-btn:active {
+  transform: scale(0.95);
+}
+
+.refresh-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.refresh-text {
+  font-size: 24rpx;
+  color: #FF69B4;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.stat-item {
+  background: linear-gradient(135deg, #FFF5F7 0%, #FFE4E8 100%);
+  border-radius: 16rpx;
+  padding: 24rpx;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #FF69B4;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 手绘图标样式支持 */
+.inline-icon {
+  width: 32rpx;
+  height: 32rpx;
+  vertical-align: middle;
+  margin-right: 8rpx;
+}
+

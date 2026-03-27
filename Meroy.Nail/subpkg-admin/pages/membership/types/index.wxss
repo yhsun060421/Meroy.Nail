@@ -1,0 +1,279 @@
+/* 会员类型管理页面样式 */
+.types-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F7 0%, #F8E6F0 100%);
+  padding-bottom: 40rpx;
+}
+
+.page-header {
+  padding: 60rpx 40rpx 40rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #FF80AB 0%, #F472B6 100%);
+  border-radius: 0 0 40rpx 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.types-list {
+  padding: 0 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.type-item {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4rpx 16rpx rgba(255, 128, 171, 0.12);
+}
+
+.type-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.type-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.type-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.type-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.type-price {
+  font-size: 24rpx;
+  color: #FF80AB;
+  font-weight: 500;
+}
+
+.type-badge {
+  background: linear-gradient(135deg, #FF80AB 0%, #F472B6 100%);
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  margin-right: 12rpx;
+}
+
+.badge-text {
+  font-size: 22rpx;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.arrow-icon {
+  font-size: 40rpx;
+  color: #CCCCCC;
+  margin-left: 12rpx;
+}
+
+/* page-container 编辑容器 */
+.edit-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+}
+
+.edit-header {
+  padding: 30rpx 40rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  background: #FFF5F7;
+}
+
+.edit-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+.edit-body {
+  flex: 1;
+  padding: 30rpx 40rpx;
+}
+
+.form-section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+  padding-left: 8rpx;
+  border-left: 4rpx solid #FF80AB;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+}
+
+.form-item.half {
+  flex: 1;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 72rpx;
+  padding: 0 20rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: #333333;
+  border: 1rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.benefit-edit-item {
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.benefit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.benefit-label {
+  font-size: 26rpx;
+  color: #666666;
+  font-weight: 500;
+}
+
+.benefit-toggle {
+  position: relative;
+}
+
+.toggle-switch {
+  width: 80rpx;
+  height: 44rpx;
+  background: #E0E0E0;
+  border-radius: 22rpx;
+  position: relative;
+}
+
+.toggle-switch.active {
+  background: linear-gradient(135deg, #FF80AB 0%, #F472B6 100%);
+}
+
+.toggle-dot {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 36rpx;
+  height: 36rpx;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+.toggle-switch.active .toggle-dot {
+  left: 40rpx;
+}
+
+.benefit-input {
+  width: 100%;
+  padding: 16rpx 20rpx;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #333333;
+  border: 1rpx solid #E0E0E0;
+  box-sizing: border-box;
+}
+
+.add-benefit-btn {
+  width: 100%;
+  height: 72rpx;
+  background: #FFFFFF;
+  border: 2rpx dashed #FF80AB;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  color: #FF80AB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8rpx;
+}
+
+.add-benefit-btn::after {
+  border: none;
+}
+
+.edit-footer {
+  padding: 20rpx 40rpx;
+  border-top: 1rpx solid #F0F0F0;
+  display: flex;
+  gap: 20rpx;
+  background: #FFFFFF;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 80rpx;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+}
+
+.modal-btn::after {
+  border: none;
+}
+
+.modal-btn.cancel {
+  background: #F0F0F0;
+  color: #666666;
+}
+
+.modal-btn.confirm {
+  background: linear-gradient(135deg, #FF80AB 0%, #F472B6 100%);
+  color: #FFFFFF;
+}

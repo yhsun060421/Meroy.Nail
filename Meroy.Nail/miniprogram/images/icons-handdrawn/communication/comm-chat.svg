@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 聊天气泡主体 - 白色填充 -->
+    <path d="M8 18 L8 42 Q8 46 12 46 L40 46 L48 54 L48 46 L52 46 Q56 46 56 42 L56 18 Q56 14 52 14 L12 14 Q8 14 8 18 Z" 
+          stroke-width="3.0" fill="#FFFFFF" />
+    
+    <!-- 气泡尾巴 -->
+    <path d="M40 46 L48 54 L48 46 Z" 
+          fill="#FFFFFF" stroke="none" />
+    
+    <!-- 省略号粉色点缀点 -->
+    <circle cx="20" cy="30" r="3.5" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="20" cy="30" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="32" cy="30" r="3.5" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="32" cy="30" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="44" cy="30" r="3.5" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="44" cy="30" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <!-- 气泡顶部高光区域 -->
+    <ellipse cx="32" cy="18" rx="16" ry="4" fill="#FFFFFF" fill-opacity="0.5" stroke="none" />
+    <ellipse cx="16" cy="20" rx="6" ry="2" fill="#FFFFFF" fill-opacity="0.3" stroke="none" />
+    
+    <!-- 气泡粉色装饰点缀点 -->
+    <circle cx="14" cy="40" r="2.5" fill="#FFB6C1" stroke="none" />
+    <circle cx="50" cy="40" r="2.5" fill="#FFB6C1" stroke="none" />
+  </g>
+</svg>

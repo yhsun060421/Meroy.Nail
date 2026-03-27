@@ -1,0 +1,255 @@
+<!-- pages/works/index.wxml - 作品管理页面 - Hello Kitty粉色主题 -->
+<view class="works-page">
+  <!-- 顶部标题 -->
+  <view class="page-header">
+    <view class="header-content">
+      <text class="page-title">🎨 作品管理</text>
+      <text class="page-subtitle">✨ 管理美甲作品和标签 ✨</text>
+    </view>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tabs-container">
+    <view class="tabs">
+      <view
+        class="tab-item {{currentTab === 'list' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="list"
+      >
+        <text class="tab-icon">📋</text>
+        <text class="tab-text">作品列表</text>
+      </view>
+      <view
+        class="tab-item {{currentTab === 'add' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="add"
+      >
+        <text class="tab-icon">➕</text>
+        <text class="tab-text">添加作品</text>
+      </view>
+      <view
+        class="tab-item {{currentTab === 'tags' ? 'active' : ''}}"
+        bindtap="switchTab"
+        data-tab="tags"
+      >
+        <text class="tab-icon">🏷️</text>
+        <text class="tab-text">分类管理</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 标签内容 -->
+  <view class="tab-content">
+    <!-- 作品列表 -->
+    <view wx:if="{{currentTab === 'list'}}">
+      <!-- 搜索栏 -->
+      <view class="search-section">
+        <view class="search-bar">
+          <text class="search-icon">🔍</text>
+          <input class="search-input" placeholder="搜索作品名称" bindinput="onSearchInput" value="{{searchKeyword}}" />
+          <picker class="category-picker" mode="selector" range="{{categories}}" bindchange="onCategoryChange">
+            <view class="picker-button">{{categories[categoryIndex] || '全部分类'}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 作品数量 -->
+      <view class="works-count">
+        <text>共 {{filteredWorks.length}} 个作品</text>
+      </view>
+
+      <!-- 作品列表 -->
+      <view class="works-list">
+        <view class="work-card" wx:for="{{filteredWorks}}" wx:key="id">
+          <image class="work-image" src="{{item.image}}" mode="aspectFill" />
+          <view class="work-info">
+            <text class="work-name">{{item.name}}</text>
+            <!-- 分类标签（大标签） -->
+            <view class="work-category" wx:if="{{item.category}}">
+              <text class="category-tag">{{item.category}}</text>
+            </view>
+          </view>
+          <view class="work-actions">
+            <text class="action-btn edit-btn" bindtap="editWork" data-id="{{item.id}}">✏️ 编辑</text>
+            <text class="action-btn delete-btn" bindtap="deleteWork" data-id="{{item.id}}">🗑️ 删除</text>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-state" wx:if="{{filteredWorks.length === 0}}">
+          <text class="empty-emoji">📭</text>
+          <text class="empty-text">暂无作品</text>
+          <text class="empty-hint">快去添加第一个作品吧~</text>
+        </view>
+      </view>
+
+      <!-- 添加按钮 -->
+      <view class="add-btn" bindtap="goToAdd">
+        <text class="add-icon">✨</text>
+        <text class="add-text">添加新作品</text>
+      </view>
+    </view>
+
+    <!-- 添加作品表单 -->
+    <view wx:if="{{currentTab === 'add'}}">
+      <view class="form-container">
+        <!-- 作品名称 -->
+        <view class="form-item">
+          <text class="form-label">💅 作品名称 *</text>
+          <input class="form-input" placeholder="请输入作品名称" value="{{formData.name}}" bindinput="onNameInput" />
+        </view>
+
+        <!-- 分类选择（多选）- 使用微信原生checkbox模式 -->
+        <view class="form-item">
+          <text class="form-label">🏷️ 分类 *（可多选，最多3个）</text>
+          <view class="selected-count" wx:if="{{formData.selectedCategories.length > 0}}">
+            已选择 {{formData.selectedCategories.length}} 个分类
+          </view>
+
+          <!-- 微信原生 checkbox-group -->
+          <checkbox-group class="category-checkbox-group" bindchange="onCategoryChange">
+            <view class="category-row" wx:for="{{addCategories}}" wx:key="*this">
+              <label class="category-label-wrap {{addCategoryCheckedState[item] ? 'checked' : ''}}">
+                <checkbox
+                  class="category-checkbox"
+                  value="{{item}}"
+                  color="#FF69B4"
+                />
+                <view class="category-checkbox-tag">
+                  <text class="category-checkbox-text">{{item}}</text>
+                </view>
+              </label>
+            </view>
+          </checkbox-group>
+        </view>
+
+        <!-- 描述 -->
+        <view class="form-item">
+          <text class="form-label">📝 描述</text>
+          <textarea class="form-textarea" placeholder="请输入作品描述" value="{{formData.description}}" bindinput="onDescInput" maxlength="200" />
+        </view>
+
+        <!-- 图片上传 -->
+        <view class="form-item">
+          <text class="form-label">📷 作品图片 (最多9张) *</text>
+          <view class="image-upload-area">
+            <!-- 已上传图片 -->
+            <view class="image-list">
+              <view class="image-item" wx:for="{{uploadedImages}}" wx:for-index="imgIndex" wx:key="*this">
+                <image class="uploaded-image" src="{{item}}" mode="aspectFill" />
+                <view class="delete-image" bindtap="deleteImage" data-index="{{imgIndex}}">✕</view>
+              </view>
+            </view>
+
+            <!-- 上传按钮 -->
+            <view class="upload-btn" wx:if="{{uploadedImages.length < 9}}" bindtap="chooseImage">
+              <text class="upload-icon">+</text>
+              <text>添加图片</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 提交按钮 -->
+        <view class="form-footer">
+          <button class="cancel-btn" bindtap="resetForm">🔄 重置</button>
+          <button class="submit-btn" bindtap="onSubmit">✅ 提交</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类管理 -->
+    <view wx:if="{{currentTab === 'tags'}}">
+      <!-- 添加新分类 -->
+      <view class="add-tag-section">
+        <view class="form-container">
+          <view class="form-item">
+            <text class="form-label">➕ 添加新分类</text>
+            <view class="add-tag-form">
+              <input
+                class="tag-input"
+                placeholder="输入分类名称"
+                value="{{newTagName}}"
+                bindinput="onTagNameInput"
+              />
+              <button class="add-tag-btn" bindtap="confirmAddTag">
+                <text class="add-icon">+</text>
+                <text>添加</text>
+              </button>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 分类列表 -->
+      <view class="tags-list">
+        <view class="tags-header">
+          <text class="tags-title">所有分类</text>
+          <text class="tags-count">{{addCategories.length}} 个分类</text>
+        </view>
+
+        <!-- 自定义分类 -->
+        <view class="tag-item" wx:for="{{addCategories}}" wx:key="*this">
+          <view class="tag-info">
+            <text class="tag-name">{{item}}</text>
+            <text class="tag-badge custom">自定义</text>
+          </view>
+          <view class="tag-actions">
+            <text class="action-btn edit-btn" bindtap="editTag" data-name="{{item}}">✏️ 编辑</text>
+            <text class="action-btn delete-btn" bindtap="confirmDeleteTag" data-name="{{item}}">🗑️ 删除</text>
+          </view>
+        </view>
+
+        <!-- 空状态 -->
+        <view class="empty-state" wx:if="{{addCategories.length === 0}}">
+          <text class="empty-emoji">📭</text>
+          <text class="empty-text">暂无自定义分类</text>
+          <text class="empty-hint">点击上方添加新分类</text>
+        </view>
+      </view>
+    </view>
+
+
+
+
+
+    <!-- 删除确认弹窗 -->
+    <view class="modal-mask" wx:if="{{showDeleteModal}}">
+      <view class="modal-content">
+        <view class="modal-header">
+          <text class="modal-title">⚠️ 确认删除</text>
+        </view>
+        <view class="modal-body">
+          <text class="delete-message">确定要删除这个作品吗？</text>
+          <text class="delete-work-name">{{deleteWorkName}}</text>
+        </view>
+        <view class="modal-footer">
+          <button class="modal-btn cancel" bindtap="hideDeleteModal">取消</button>
+          <button class="modal-btn confirm delete" bindtap="confirmDelete">确定删除</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑分类弹窗 -->
+    <view class="modal-mask" wx:if="{{showEditTagModal}}">
+      <view class="modal-content">
+        <view class="modal-header">
+          <text class="modal-title">✏️ 编辑分类</text>
+        </view>
+        <view class="modal-body">
+          <input
+            class="modal-input"
+            placeholder="输入分类名称"
+            value="{{editTagName}}"
+            bindinput="onEditTagNameInput"
+          />
+        </view>
+        <view class="modal-footer">
+          <button class="modal-btn cancel" bindtap="hideEditTagModal">取消</button>
+          <button class="modal-btn confirm" bindtap="saveTagEdit">保存</button>
+        </view>
+      </view>
+    </view>
+
+
+  </view>
+</view>

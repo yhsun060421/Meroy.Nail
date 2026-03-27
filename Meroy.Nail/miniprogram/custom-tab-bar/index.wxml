@@ -1,0 +1,45 @@
+<!-- 自定义导航栏组件 - 智能分组：左组-选中-右组 -->
+<view class="custom-tab-bar" style="bottom: {{bottom}}px; pointer-events: {{tabBarInteractable ? 'auto' : 'none'}};" animation="{{tabBarOpacityAnimData}}">
+  <view class="tab-bar-inner">
+
+    <!-- 左侧未选中组 -->
+    <view class="inactive-group left-group"
+          wx:if="{{current > 0}}"
+          animation="{{leftGroupAnimData}}">
+      <view class="inactive-tab" data-index="0" bindtap="switchTab" wx:if="{{current !== 0}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/home.svg" mode="aspectFit"/>
+      </view>
+      <view class="inactive-tab" data-index="1" bindtap="switchTab" wx:if="{{current > 1}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/membership.svg" mode="aspectFit"/>
+      </view>
+      <view class="inactive-tab" data-index="2" bindtap="switchTab" wx:if="{{current > 2}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/works.svg" mode="aspectFit"/>
+      </view>
+    </view>
+
+    <!-- 选中的粉色胶囊 -->
+    <view class="active-capsule"
+          data-index="{{current}}"
+          bindtap="switchTab"
+          animation="{{activeAnimData}}">
+      <image class="tab-icon" src="/custom-tab-bar/icons/{{icons[current]}}.svg" mode="aspectFit"/>
+      <text class="tab-label">{{labels[current]}}</text>
+    </view>
+
+    <!-- 右侧未选中组 -->
+    <view class="inactive-group right-group"
+          wx:if="{{current < 3}}"
+          animation="{{rightGroupAnimData}}">
+      <view class="inactive-tab" data-index="1" bindtap="switchTab" wx:if="{{current < 1}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/membership.svg" mode="aspectFit"/>
+      </view>
+      <view class="inactive-tab" data-index="2" bindtap="switchTab" wx:if="{{current < 2}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/works.svg" mode="aspectFit"/>
+      </view>
+      <view class="inactive-tab" data-index="3" bindtap="switchTab" wx:if="{{current < 3}}">
+        <image class="tab-icon" src="/custom-tab-bar/icons/user.svg" mode="aspectFit"/>
+      </view>
+    </view>
+
+  </view>
+</view>

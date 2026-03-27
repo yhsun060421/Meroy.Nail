@@ -1,0 +1,80 @@
+<!--detail/index.wxml - 款式详情页 - 弥散渐变风格-->
+<view class="detail-page">
+
+  <!-- 顶部返回按钮 -->
+  <view class="nav-bar animate-slide-down">
+    <view class="back-btn" bindtap="goBack">
+      <image class="back-icon" src="/images/icons-handdrawn/functional/func-close.svg" mode="aspectFit" />
+    </view>
+  </view>
+
+  <!-- 图片轮播区 -->
+  <view class="image-section">
+    <swiper
+      class="image-swiper"
+      indicator-dots="{{images.length > 1}}"
+      indicator-color="rgba(255, 255, 255, 0.5)"
+      indicator-active-color="#FF80AB"
+      autoplay="{{false}}"
+      interval="5000"
+      duration="300"
+      current="{{currentImageIndex}}"
+      bindchange="onImageChange"
+    >
+      <swiper-item wx:for="{{images}}" wx:key="*this">
+        <image
+          class="detail-image"
+          src="{{item}}"
+          mode="aspectFill"
+          show-menu-by-longpress
+          bindtap="previewImage"
+          data-url="{{item}}"
+        />
+      </swiper-item>
+    </swiper>
+
+    <!-- 图片计数器 -->
+    <view class="image-counter" wx:if="{{images.length > 1}}">
+      <text class="counter-text">{{currentImageIndex + 1}} / {{images.length}}</text>
+    </view>
+  </view>
+
+  <!-- 款式信息卡片 -->
+  <view class="info-section animate-slide-up">
+    <view class="info-card card-gradient">
+      <!-- 款式名称 -->
+      <text class="detail-name">{{styleInfo.name}}</text>
+
+      <!-- 款式描述 -->
+      <text class="detail-desc" wx:if="{{styleInfo.description}}">{{styleInfo.description}}</text>
+
+      <!-- 分类标签 -->
+      <view class="detail-tags" wx:if="{{styleInfo.category}}">
+        <view class="tags-row">
+          <block wx:if="{{!styleInfo.isCategoryArray}}">
+            <text class="tag-item tag-pink">{{styleInfo.category}}</text>
+          </block>
+          <block wx:else>
+            <text class="tag-item tag-pink" wx:for="{{styleInfo.category}}" wx:key="*this" wx:for-item="cat">{{cat}}</text>
+          </block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar animate-slide-up">
+    <button
+      class="action-btn favorite-btn {{styleInfo.isFavorite ? 'active' : ''}}"
+      bindtap="toggleFavorite"
+    >
+      <image class="btn-icon" src="/images/icons-handdrawn/actions/act-heart-{{styleInfo.isFavorite ? 'filled' : 'empty'}}.svg" mode="aspectFit" />
+      <text class="btn-text">{{styleInfo.isFavorite ? '已收藏' : '收藏'}}</text>
+    </button>
+    <button class="action-btn reserve-btn btn-gradient-primary" bindtap="goToReserve">
+      <image class="btn-icon" src="/images/icons-handdrawn/functional/func-reservation.svg" mode="aspectFit" />
+      <text class="btn-text">立即预约</text>
+    </button>
+  </view>
+
+</view>

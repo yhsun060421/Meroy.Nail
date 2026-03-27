@@ -1,0 +1,228 @@
+<!--user/index.wxml - 我的页面 - 弥散渐变风格-->
+<view class="user-container">
+
+  <!-- 顶部用户信息区 -->
+  <view class="user-header-section animate-slide-down">
+    <view class="user-header-card card-gradient">
+      <view class="user-profile" wx:if="{{isLoggedIn}}">
+        <image
+          class="user-avatar avatar-lg"
+          src="{{userInfo.avatarUrl || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIgZmlsbD0iI0ZGQjZDMSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDUiIHI9IjIwIiBmaWxsPSIjRkY2OWI0Ii8+PHBhdGggZD0iTTAgMTIwIEMwIDgwIDUzIDgwIDUzIDgwIEM1MyA4MCAxMDYgODAgMTA2IDEyMCBaIiBmaWxsPSIjRkY2OWI0Ii8+PC9zdmc+'}}"
+          mode="aspectFill"
+        />
+        <view class="user-details">
+          <text class="user-nickname">{{userInfo.nickName || '用户'}}</text>
+          <view class="user-badge {{isAdmin ? 'badge-admin' : 'badge-user'}}">
+            <image class="badge-icon" src="{{isAdmin ? '/images/icons-handdrawn/membership/member-crown.svg' : '/images/icons-handdrawn/actions/act-sparkle.svg'}}" mode="aspectFit" />
+            <text class="badge-text">{{isAdmin ? '管理员' : 'Meroy.Nail用户'}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 登录区域 -->
+      <view class="login-area" wx:else>
+        <view class="login-header">
+          <text class="brand-name">Meroy.Nail</text>
+          <image class="brand-icon" src="/images/icons-handdrawn/actions/act-nail-polish.svg" mode="aspectFit" />
+        </view>
+        <text class="login-subtitle">精致美甲，从这里开始</text>
+
+        <!-- 微信一键登录按钮 -->
+        <button
+          class="login-btn btn-gradient-primary"
+          bindtap="showLoginModal"
+          wx:if="{{loginStep === 0}}"
+        >
+          微信一键登录
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 微信原生登录弹窗 -->
+  <view class="login-modal" wx:if="{{showLoginModal}}">
+    <view class="modal-overlay"></view>
+    <view class="modal-content wechat-style">
+      <!-- 弹窗顶部 -->
+      <view class="modal-header">
+        <view class="modal-brand">
+          <image class="brand-logo" src="/images/icons-handdrawn/actions/act-nail-polish.svg" mode="aspectFit" />
+          <text class="brand-title">Meroy.Nail申请</text>
+        </view>
+        <view class="modal-close" bindtap="closeLoginModal">
+          <text>✕</text>
+        </view>
+      </view>
+
+
+
+      <!-- 弹窗内容 -->
+      <view class="modal-body">
+        <view class="auth-title">
+          <text class="title-main">请设置头像、昵称</text>
+          <text class="title-sub">方便平台及时为您服务</text>
+        </view>
+
+        <!-- 头像选择 -->
+        <view class="avatar-section">
+          <button
+            class="avatar-select-btn {{isChoosingAvatar ? 'disabled' : ''}}"
+            open-type="chooseAvatar"
+            bindchooseavatar="onChooseAvatar"
+            disabled="{{isChoosingAvatar}}"
+          >
+            <image
+              class="selected-avatar"
+              src="{{avatarUrl || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI2MCIgZmlsbD0iI0ZGQjZDMSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDUiIHI9IjIwIiBmaWxsPSIjRkY2OWI0Ii8+PHBhdGggZD0iTTAgMTIwIEMwIDgwIDUzIDgwIDUzIDgwIEM1MyA4MCAxMDYgODAgMTA2IDEyMCBaIiBmaWxsPSIjRkY2OWI0Ii8+PC9zdmc+'}}"
+              mode="aspectFill"
+            />
+          </button>
+          <text class="upload-text">上传头像</text>
+        </view>
+
+        <!-- 昵称输入 -->
+        <view class="nickname-section">
+          <view class="nickname-wrapper">
+            <text class="nickname-label">昵称</text>
+            <input
+              class="nickname-input-wechat"
+              type="nickname"
+              placeholder="请输入昵称"
+              value="{{nickName}}"
+              bindinput="onNicknameInput"
+            />
+          </view>
+        </view>
+
+
+
+        <!-- 温馨提示 -->
+        <view class="notice-bottom">
+          <text class="notice-text-bottom">温馨提示：为了您的用户权益，请使用微信头像与昵称</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会员信息卡片（登录后显示） -->
+  <view class="membership-section animate-slide-up" wx:if="{{isLoggedIn}}">
+    <view class="membership-card card-gradient">
+      <view class="membership-header">
+        <view class="membership-title-row">
+          <image class="title-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" />
+          <text class="section-title">会员权益</text>
+        </view>
+      </view>
+
+      <!-- 加载中状态 -->
+      <view class="membership-loading" wx:if="{{isLoadingMembership}}">
+        <view class="loading-skeleton">
+          <view class="skeleton-line long"></view>
+          <view class="skeleton-line medium"></view>
+          <view class="skeleton-line short"></view>
+        </view>
+      </view>
+
+      <!-- 有会员状态 -->
+      <view class="membership-content" wx:elif="{{hasMembership && membershipInfo}}">
+        <view class="membership-type-card" style="background: {{membershipInfo.color || '#FF69B4'}}">
+          <text class="membership-type-name">{{membershipInfo.typeName || '会员'}}</text>
+          <view class="membership-status active">
+            <text>生效中</text>
+          </view>
+        </view>
+
+        <!-- 会员到期时间 -->
+        <view class="membership-expire" wx:if="{{membershipInfo.endTime}}">
+          <image class="expire-icon" src="/images/icons-handdrawn/functional/func-calendar.svg" mode="aspectFit" />
+          <text class="expire-text">有效期至：{{membershipInfo.endTime}}</text>
+        </view>
+
+        <!-- 剩余美甲次数 -->
+        <view class="nail-usage-section" wx:if="{{membershipInfo.remainingManicureCount !== undefined}}">
+          <view class="usage-header">
+            <text class="usage-title">剩余美甲次数</text>
+            <text class="usage-count">{{membershipInfo.remainingManicureCount || 0}}次</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 无会员状态 -->
+      <view class="membership-empty" wx:else>
+        <image class="empty-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+        <text class="empty-text">开通会员，享受更多专属权益</text>
+        <view class="cta-button" bindtap="goToMembershipPage">
+          <text class="cta-text">立即开通 ›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section animate-slide-up" wx:if="{{isLoggedIn}}">
+    <view class="menu-card card-gradient">
+      <view class="menu-item" bindtap="goToReservation">
+        <view class="menu-left">
+          <image class="menu-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+          <text class="menu-text">去预约</text>
+        </view>
+        <image class="menu-arrow" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+      </view>
+
+      <view class="menu-item" bindtap="contactService">
+        <view class="menu-left">
+          <image class="menu-icon" src="/images/icons-handdrawn/communication/comm-chat.svg" mode="aspectFit" />
+          <text class="menu-text">联系客服</text>
+        </view>
+        <image class="menu-arrow" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+      </view>
+
+      <view class="menu-item" bindtap="aboutUs">
+        <view class="menu-left">
+          <image class="menu-icon" src="/images/icons-handdrawn/communication/comm-book.svg" mode="aspectFit" />
+          <text class="menu-text">关于我们</text>
+        </view>
+        <image class="menu-arrow" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+      </view>
+
+      <!-- 管理员入口 -->
+      <view class="menu-item admin-entry" wx:if="{{isAdmin}}" bindtap="goToAdminPortal">
+        <view class="menu-left">
+          <image class="menu-icon" src="/images/icons-handdrawn/membership/member-crown.svg" mode="aspectFit" />
+          <view class="menu-text-wrapper">
+            <text class="menu-text">管理员入口</text>
+            <view class="badge" wx:if="{{pendingActionsCount > 0}}">
+              <text>{{pendingActionsCount}}</text>
+            </view>
+          </view>
+        </view>
+        <image class="menu-arrow" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+      </view>
+
+      <view class="divider"></view>
+
+      <view class="menu-item logout-item" bindtap="logout">
+        <view class="menu-left">
+          <image class="menu-icon" src="/images/icons-handdrawn/actions/act-door.svg" mode="aspectFit" />
+          <text class="menu-text">退出登录</text>
+        </view>
+        <image class="menu-arrow" src="/images/icons-handdrawn/functional/func-map.svg" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录功能入口 -->
+  <view class="features-section animate-slide-up" wx:if="{{!isLoggedIn && loginStep === 0}}">
+    <view class="feature-card card-gradient" bindtap="contactService">
+      <image class="feature-icon" src="/images/icons-handdrawn/communication/comm-chat.svg" mode="aspectFit" />
+      <text class="feature-title">联系客服</text>
+      <text class="feature-desc">有问题随时联系我们</text>
+    </view>
+    <view class="feature-card card-gradient" bindtap="aboutUs">
+      <image class="feature-icon" src="/images/icons-handdrawn/communication/comm-book.svg" mode="aspectFit" />
+      <text class="feature-title">关于我们</text>
+      <text class="feature-desc">了解更多品牌故事</text>
+    </view>
+  </view>
+
+</view>

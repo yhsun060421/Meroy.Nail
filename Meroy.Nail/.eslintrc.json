@@ -1,0 +1,33 @@
+{
+  "extends": ["eslint:recommended"],
+  "plugins": ["miniprogram"],
+  "env": {
+    "browser": true,
+    "es6": true,
+    "node": true
+  },
+  "globals": {
+    "wx": "readonly",
+    "getApp": "readonly",
+    "getPage": "readonly",
+    "getCurrentPages": "readonly",
+    "App": "readonly",
+    "Page": "readonly",
+    "Component": "readonly",
+    "Behavior": "readonly",
+    "require": "readonly",
+    "module": "readonly",
+    "exports": "writable"
+  },
+  "parserOptions": {
+    "ecmaVersion": 2018,
+    "sourceType": "script"
+  },
+  "rules": {
+    "no-console": "off",
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_" }],
+    "semi": ["error", "always"],
+    "quotes": ["warn", "single"],
+    "no-undef": "off"
+  }
+}

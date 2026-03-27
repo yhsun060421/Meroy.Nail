@@ -1,0 +1,86 @@
+<!--prices/index.wxml - 管理员价目表管理页面（简化版）-->
+<view class="prices-container">
+
+  <!-- 顶部操作栏 -->
+  <view class="header-actions">
+    <button class="add-btn btn-gradient-primary" bindtap="showAddPrice">
+      <image class="btn-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+      <text>添加价目表</text>
+    </button>
+  </view>
+
+  <!-- 价目表列表 -->
+  <view class="prices-list">
+    <view class="price-item card-gradient" wx:for="{{priceList}}" wx:key="_id">
+      <image class="price-thumb" src="{{item.imageUrl}}" mode="aspectFit" />
+
+      <view class="price-info">
+        <text class="price-title">{{item.title || '价目表'}}</text>
+        <view class="price-meta">
+          <text class="meta-item status-active">展示中</text>
+        </view>
+      </view>
+
+      <view class="price-actions">
+        <button class="action-btn delete-btn" bindtap="deletePrice" data-id="{{item._id}}">
+          <image class="btn-icon" src="/images/icons-handdrawn/functional/func-close.svg" mode="aspectFit" />
+          <text>删除</text>
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{priceList.length === 0 && !loading}}">
+      <image class="empty-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+      <text class="empty-text">暂无价目表</text>
+      <text class="empty-hint">点击上方按钮添加</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+</view>
+
+<!-- 添加价目表弹窗（简化版） -->
+<view class="price-modal modal-mask" wx:if="{{showModal}}" bindtap="hideModal">
+  <view class="modal-content animate-scale-in" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title">添加价目表</text>
+      <button class="close-btn" bindtap="hideModal">×</button>
+    </view>
+
+    <view class="modal-body">
+      <!-- 价目表图片 -->
+      <view class="form-item">
+        <text class="form-label">价目表图片（3:4比例）</text>
+        <view class="image-uploader">
+          <image
+            class="upload-preview price-preview"
+            src="{{formData.imageUrl}}"
+            mode="aspectFit"
+            wx:if="{{formData.imageUrl}}"
+          />
+          <button class="upload-btn" bindtap="chooseImage" wx:else>
+            <image class="upload-icon" src="/images/icons-handdrawn/creative/create-camera.svg" mode="aspectFit" />
+            <text class="upload-text">选择图片</text>
+          </button>
+          <button class="remove-image-btn" bindtap="removeImage" wx:if="{{formData.imageUrl}}">
+            <image class="btn-icon" src="/images/icons-handdrawn/functional/func-close.svg" mode="aspectFit" />
+          </button>
+        </view>
+        <text class="form-hint">必须为3:4比例（如750×1000、1200×1600）</text>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="footer-btn btn-gradient-secondary" bindtap="hideModal">取消</button>
+      <button class="footer-btn btn-gradient-primary" bindtap="submitPrice" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : '确认'}}
+      </button>
+    </view>
+  </view>
+</view>

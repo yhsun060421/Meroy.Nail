@@ -1,0 +1,153 @@
+<view class="users-container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索用户昵称"
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <button class="search-btn" catchtap="onSearch">搜索</button>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-value">{{total}}</text>
+      <text class="stat-label">总用户数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{activeCount}}</text>
+      <text class="stat-label">会员用户</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{expiredCount}}</text>
+      <text class="stat-label">已过期</text>
+    </view>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="users-list">
+    <view
+      class="user-card"
+      wx:for="{{userList}}"
+      wx:key="_id"
+      catchtap="showUserDetail"
+      data-user="{{item}}"
+    >
+      <view class="user-header">
+        <image class="user-avatar" src="{{item.userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="user-info">
+          <text class="user-name">{{item.userInfo.nickName}}</text>
+          <view class="user-membership">
+            <text class="membership-type" style="background: {{item.membershipColor}}">
+              {{item.membershipTypeName}}
+            </text>
+            <text class="membership-status {{item.membershipStatus}}">
+              {{item.membershipStatus === 'active' ? '生效中' : item.membershipStatus === 'expired' ? '已过期' : '非会员'}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <view class="user-details">
+        <view class="detail-item">
+          <text class="detail-label">注册时间</text>
+          <text class="detail-value">{{item.createdAt || '-'}}</text>
+        </view>
+        <view class="detail-item" wx:if="{{item.membershipEndTime}}">
+          <text class="detail-label">会员到期</text>
+          <text class="detail-value expire">{{item.membershipEndTime}}</text>
+        </view>
+      </view>
+
+      <view class="user-benefits">
+        <view class="benefit-summary" wx:for="{{item.benefitsSummary}}" wx:for-item="benefit" wx:key="category">
+          <text class="benefit-name">{{benefit.name}}：</text>
+          <text class="benefit-count">{{benefit.count}}次</text>
+        </view>
+      </view>
+
+      <view class="user-actions">
+        <button class="action-btn edit" catchtap="editMemberInfo" data-user="{{item}}" data-stopPropagation>
+          编辑信息
+        </button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{userList.length === 0 && !loading}}">
+      <text class="empty-icon">👥</text>
+      <text class="empty-text">暂无用户数据</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore && userList.length > 0}}">
+      <text class="load-text">{{loading ? '加载中...' : '上拉加载更多'}}</text>
+    </view>
+  </view>
+
+  <!-- 编辑会员信息弹窗 -->
+  <view class="action-modal" wx:if="{{showEditModal}}">
+    <view class="modal-mask" catchtap="closeEditModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑用户信息</text>
+        <text class="modal-close" catchtap="closeEditModal">✕</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-desc">为 {{selectedUser.userInfo.nickName}} 编辑信息</text>
+
+        <!-- 会员类型选择 -->
+        <view class="form-item">
+          <text class="form-label">会员类型</text>
+          <picker
+            mode="selector"
+            range="{{membershipTypeOptions}}"
+            range-key="label"
+            value="{{editMembershipTypeIndex}}"
+            bindchange="onMembershipTypeChange"
+          >
+            <view class="picker-input">
+              <text class="picker-text">{{membershipTypeOptions[editMembershipTypeIndex].label}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 剩余美甲次数 -->
+        <view class="form-item">
+          <text class="form-label">剩余美甲次数</text>
+          <input
+            class="form-input"
+            type="number"
+            value="{{editRemainingCount}}"
+            bindinput="onRemainingCountChange"
+            placeholder="请输入次数"
+          />
+        </view>
+
+        <!-- 会员到期时间 -->
+        <view class="form-item">
+          <text class="form-label">会员到期时间</text>
+          <picker
+            mode="date"
+            value="{{editEndTime}}"
+            end="2050-12-31"
+            bindchange="onEndTimeChange"
+          >
+            <view class="picker-input">
+              <text class="picker-text">{{editEndTime || '请选择到期时间'}}</text>
+              <text class="picker-arrow">›</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" catchtap="closeEditModal">取消</button>
+        <button class="modal-btn confirm" catchtap="confirmEditMemberInfo">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

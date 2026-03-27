@@ -1,0 +1,294 @@
+{
+  "version": "2.7",
+  "children": [
+    {
+      "type": "frame",
+      "id": "admin-frame",
+      "x": 0,
+      "y": 0,
+      "name": "管理后台",
+      "clip": true,
+      "width": 375,
+      "height": 812,
+      "fill": "#F5F5F5",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "header-bg",
+          "x": 0,
+          "y": 0,
+          "fill": "linear-gradient(180deg, #FFD1DC 0%, #FFB6C1 100%)",
+          "width": 375,
+          "height": 90
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 5,
+          "id": "bow-center",
+          "x": 182,
+          "y": 18,
+          "fill": "#FFFFFF",
+          "width": 10,
+          "height": 10
+        },
+        {
+          "type": "text",
+          "id": "admin-title",
+          "x": 20,
+          "y": 45,
+          "fill": "#FF1493",
+          "content": "🐾 管理后台",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "rectangle",
+          "id": "tab-appointments",
+          "x": 0,
+          "y": 90,
+          "fill": "#FFFFFF",
+          "width": 187,
+          "height": 45
+        },
+        {
+          "type": "text",
+          "id": "tab-appointments-text",
+          "x": 64,
+          "y": 103,
+          "fill": "#FF69B4",
+          "content": "预约管理",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "rectangle",
+          "id": "tab-appointments-line",
+          "x": 60,
+          "y": 130,
+          "fill": "#FF69B4",
+          "width": 67,
+          "height": 3
+        },
+        {
+          "type": "rectangle",
+          "id": "tab-dates",
+          "x": 188,
+          "y": 90,
+          "fill": "#FFFFFF",
+          "width": 187,
+          "height": 45
+        },
+        {
+          "type": "text",
+          "id": "tab-dates-text",
+          "x": 255,
+          "y": 103,
+          "fill": "#999999",
+          "content": "日期管理",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "id": "filter-bar",
+          "x": 0,
+          "y": 135,
+          "fill": "#FFF0F5",
+          "width": 375,
+          "height": 55
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 17,
+          "id": "search-input",
+          "x": 15,
+          "y": 145,
+          "fill": "#FFFFFF",
+          "width": 220,
+          "height": 35
+        },
+        {
+          "type": "text",
+          "id": "search-placeholder",
+          "x": 25,
+          "y": 155,
+          "fill": "#FFB6C1",
+          "content": "搜索顾客姓名或电话",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 14,
+          "id": "date-filter",
+          "x": 245,
+          "y": 148,
+          "fill": "#FFB6C1",
+          "width": 115,
+          "height": 28
+        },
+        {
+          "type": "text",
+          "id": "date-filter-text",
+          "x": 267,
+          "y": 155,
+          "fill": "#FFFFFF",
+          "content": "📅 按日期筛选",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 12,
+          "id": "appointment-card-1",
+          "x": 15,
+          "y": 200,
+          "fill": "#FFFFFF",
+          "width": 345,
+          "height": 170
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 12,
+          "id": "card-header",
+          "x": 15,
+          "y": 200,
+          "fill": "#FFE4E1",
+          "width": 345,
+          "height": 40
+        },
+        {
+          "type": "text",
+          "id": "card-date",
+          "x": 30,
+          "y": 210,
+          "fill": "#FF1493",
+          "content": "📅 2024-01-04",
+          "fontFamily": "Inter",
+          "fontSize": 13,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "card-time",
+          "x": 135,
+          "y": 212,
+          "fill": "#FF69B4",
+          "content": "⏰ 14:00",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 10,
+          "id": "card-status",
+          "x": 270,
+          "y": 208,
+          "fill": "#FFB6C1",
+          "width": 75,
+          "height": 20
+        },
+        {
+          "type": "text",
+          "id": "card-status-text",
+          "x": 292,
+          "y": 212,
+          "fill": "#FFFFFF",
+          "content": "待确认",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 10,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "info-name",
+          "x": 30,
+          "y": 255,
+          "fill": "#FF1493",
+          "content": "👤 顾客姓名：张女士",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "text",
+          "id": "info-phone",
+          "x": 30,
+          "y": 278,
+          "fill": "#333333",
+          "content": "📱 联系电话：138****1234",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "text",
+          "id": "info-remark",
+          "x": 30,
+          "y": 301,
+          "fill": "#999999",
+          "content": "💬 备注：想要樱花款美甲",
+          "fontFamily": "Inter",
+          "fontSize": 11,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 16,
+          "id": "confirm-btn",
+          "x": 30,
+          "y": 325,
+          "fill": "linear-gradient(90deg, #FF69B4 0%, #FF1493 100%)",
+          "width": 145,
+          "height": 32
+        },
+        {
+          "type": "text",
+          "id": "confirm-btn-text",
+          "x": 62,
+          "y": 332,
+          "fill": "#d8488fff",
+          "content": "✓ 确认预约",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "bold"
+        },
+        {
+          "type": "rectangle",
+          "cornerRadius": 16,
+          "id": "cancel-btn",
+          "x": 190,
+          "y": 325,
+          "fill": "#FFE4E1",
+          "width": 145,
+          "height": 32
+        },
+        {
+          "type": "text",
+          "id": "cancel-btn-text",
+          "x": 244,
+          "y": 332,
+          "fill": "#ea3891ff",
+          "content": "✗ 取消",
+          "textAlign": "center",
+          "fontFamily": "Inter",
+          "fontSize": 12,
+          "fontWeight": "bold"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/membership/index",
+    "pages/index/index",
+    "pages/user/index",
+    "pages/membership/detail/index",
+    "pages/admin/index"
+  ],
+  "subPackages": [
+    {
+      "root": "subpkg-functional",
+      "name": "functional",
+      "pages": [
+        "pages/detail/index",
+        "pages/reserve/index"
+      ]
+    },
+    {
+      "root": "subpkg-admin",
+      "name": "admin",
+      "pages": [
+        "pages/admin/index",
+        "pages/works/index",
+        "pages/works/edit",
+        "pages/membership/config/index",
+        "pages/membership/users/index",
+        "pages/membership/types/index",
+        "pages/posters/index",
+        "pages/prices/index"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["functional"]
+    }
+  },
+  "cloud": true,
+  "window": {
+    "backgroundColor": "#FFF0F5",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFB6C1",
+    "navigationBarTitleText": "Meroy.Nail",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#FF69B4",
+    "backgroundColor": "#FFB6C1",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/membership/index",
+        "text": "会员"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "作品"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

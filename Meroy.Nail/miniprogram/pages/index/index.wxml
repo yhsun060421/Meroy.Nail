@@ -1,0 +1,176 @@
+<!--index.wxml - 美甲款式馆 - 弥散渐变风格-->
+<view class="page-container">
+
+  <!-- 顶部标题区 -->
+  <view class="header-section animate-slide-down">
+    <view class="header-card card-gradient">
+      <text class="main-title">Meroy.Nail</text>
+      <view class="subtitle-row">
+        <image class="sparkle-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+        <text class="subtitle">精选美甲款式</text>
+        <image class="sparkle-icon" src="/images/icons-handdrawn/actions/act-sparkle.svg" mode="aspectFit" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-section animate-fade-in">
+    <view class="search-bar input-gradient">
+      <image class="search-icon" src="/images/icons-handdrawn/functional/func-search.svg" mode="aspectFit" />
+      <input
+        class="search-input"
+        placeholder="搜索款式、标签..."
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+    </view>
+  </view>
+
+  <!-- 标签筛选 -->
+  <view class="tags-section animate-slide-up">
+    <scroll-view class="tags-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+      <view class="tags-container">
+        <view
+          class="tag-item {{tagStates[item] ? 'tag-pink' : 'tag-outline'}}"
+          bindtap="onTagTap"
+          data-tag="{{item}}"
+          wx:for="{{categories}}"
+          wx:key="*this"
+        >
+          {{item}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 作品数量 -->
+  <view class="works-count">
+    <text class="count-text">共 {{filteredWorks.length}} 款精美美甲</text>
+  </view>
+
+  <!-- 瀑布流作品展示 -->
+  <view class="works-waterfall">
+    <view class="waterfall-column">
+      <view
+        class="work-card animate-scale-in"
+        wx:for="{{filteredWorks}}"
+        wx:key="_id"
+        wx:if="{{index % 2 === 0}}"
+        bindtap="onWorkTap"
+        data-id="{{item._id}}"
+        style="animation-delay: {{index * 50}}ms"
+      >
+        <image class="work-image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="work-info">
+          <text class="work-name">{{item.name}}</text>
+          <view class="work-tags" wx:if="{{item.category}}">
+            <block wx:if="{{!item.isCategoryArray}}">
+              <text class="work-tag tag-purple">{{item.category}}</text>
+            </block>
+            <block wx:else>
+              <text class="work-tag tag-purple" wx:for="{{item.category}}" wx:key="*this" wx:for-item="cat">{{cat}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="work-overlay">
+          <image class="overlay-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+          <text class="overlay-text">点击查看</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="waterfall-column">
+      <view
+        class="work-card animate-scale-in"
+        wx:for="{{filteredWorks}}"
+        wx:key="_id"
+        wx:if="{{index % 2 === 1}}"
+        bindtap="onWorkTap"
+        data-id="{{item._id}}"
+        style="animation-delay: {{index * 50}}ms"
+      >
+        <image class="work-image" src="{{item.image}}" mode="aspectFill" lazy-load="{{true}}" />
+        <view class="work-info">
+          <text class="work-name">{{item.name}}</text>
+          <view class="work-tags" wx:if="{{item.category}}">
+            <block wx:if="{{!item.isCategoryArray}}">
+              <text class="work-tag tag-purple">{{item.category}}</text>
+            </block>
+            <block wx:else>
+              <text class="work-tag tag-purple" wx:for="{{item.category}}" wx:key="*this" wx:for-item="cat">{{cat}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="work-overlay">
+          <image class="overlay-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+          <text class="overlay-text">点击查看</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{filteredWorks.length === 0}}">
+    <image class="empty-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+    <text class="empty-title">没有找到相关款式</text>
+    <text class="empty-hint">试试其他标签或关键词吧~</text>
+  </view>
+
+  <!-- 底部装饰 -->
+  <view class="footer-section">
+    <image class="footer-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+    <text class="footer-text">期待为您服务</text>
+    <image class="footer-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+  </view>
+
+  <!-- 悬浮按钮组 -->
+  <view class="float-buttons">
+    <!-- 收藏筛选按钮 -->
+    <view class="float-btn {{isFavoritesFilterActive ? 'active' : ''}}" bindtap="toggleFavoritesFilter">
+      <image class="float-icon" src="/images/icons-handdrawn/actions/act-heart-filled.svg" mode="aspectFit" />
+      <text class="float-text">收藏</text>
+    </view>
+
+    <!-- 价目表按钮 -->
+    <view class="float-btn primary" bindtap="showPriceList">
+      <image class="float-icon" src="/images/icons-handdrawn/functional/func-price-tag.svg" mode="aspectFit" />
+      <text class="float-text">价目表</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 价目表弹窗 -->
+<view class="price-modal modal-mask" wx:if="{{showPriceModal}}" bindtap="hidePriceList">
+  <view class="price-modal-content animate-slide-up" catchtap="stopPropagation">
+    <view class="price-modal-header">
+      <text class="price-modal-title">价目表</text>
+      <view class="price-modal-close" bindtap="hidePriceList">
+        <text>×</text>
+      </view>
+    </view>
+
+    <!-- 价目表图片轮播 -->
+    <swiper 
+      class="price-swiper"
+      indicator-dots="{{priceList.length > 1}}"
+      indicator-color="rgba(255, 107, 157, 0.3)"
+      indicator-active-color="#FF6B9D"
+      circular="{{true}}"
+    >
+      <swiper-item wx:for="{{priceList}}" wx:key="_id">
+        <view class="price-item" bindtap="previewPriceImage" data-url="{{item.imageUrl}}" data-urls="{{priceUrls}}">
+          <image class="price-image" src="{{item.imageUrl}}" mode="aspectFit" />
+        </view>
+      </swiper-item>
+
+      <!-- 空状态 -->
+      <swiper-item wx:if="{{priceList.length === 0}}">
+        <view class="price-empty">
+          <image class="empty-icon" src="/images/icons-handdrawn/indicators/ind-broken-heart.svg" mode="aspectFit" />
+          <text class="empty-text">暂无价目表</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+</view>

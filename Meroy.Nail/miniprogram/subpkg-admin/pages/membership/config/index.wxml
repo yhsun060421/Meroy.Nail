@@ -1,0 +1,242 @@
+<view class="config-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">会员权益配置</text>
+    <text class="page-subtitle">编辑会员类型和权益信息</text>
+  </view>
+
+  <!-- 会员类型列表 -->
+  <view class="membership-types">
+    <view
+      class="type-card"
+      wx:for="{{membershipTypes}}"
+      wx:key="typeId"
+    >
+      <view class="type-header">
+        <text class="type-name">{{item.typeName}}</text>
+        <view class="type-actions">
+          <button class="action-btn edit" catchtap="editType" data-index="{{index}}">编辑</button>
+        </view>
+      </view>
+
+      <view class="type-info">
+        <view class="info-row">
+          <text class="info-label">价格：</text>
+          <text class="info-value">¥{{item.price}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">时长：</text>
+          <text class="info-value">{{item.duration}}天</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">颜色：</text>
+          <view class="color-preview" style="background: {{item.color}}"></view>
+        </view>
+      </view>
+
+      <view class="benefits-list">
+        <view class="benefits-title">权益列表：</view>
+        <view class="benefit-item" wx:for="{{item.benefits}}" wx:for-item="benefit" wx:for-index="benefitIdx" wx:key="category">
+          <text class="benefit-title">{{benefit.title}}</text>
+          <text class="benefit-desc">{{benefit.description}}</text>
+          <text class="benefit-count" wx:if="{{benefit.count !== undefined}}">
+            {{benefit.count}} {{benefit.unit}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加新类型按钮 -->
+  <view class="add-section">
+    <button class="add-btn" catchtap="addNewType">+ 添加会员类型</button>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-section">
+    <button class="save-btn" catchtap="saveConfig" disabled="{{saving}}">
+      {{saving ? '保存中...' : '保存配置'}}
+    </button>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="edit-modal" wx:if="{{showEditModal}}">
+    <view class="modal-mask" catchtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">编辑会员类型</text>
+        <text class="modal-close" catchtap="closeModal">✕</text>
+      </view>
+
+      <scroll-view scroll-y class="modal-body">
+        <!-- 基本信息 -->
+        <view class="form-section">
+          <view class="form-title">基本信息</view>
+
+          <view class="form-item">
+            <text class="form-label">类型名称</text>
+            <input
+              class="form-input"
+              value="{{editingType.typeName}}"
+              bindinput="onTypeNameChange"
+              placeholder="如：月卡会员"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">类型ID</text>
+            <input
+              class="form-input"
+              value="{{editingType.typeId}}"
+              bindinput="onTypeIdChange"
+              placeholder="如：monthly_card"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">价格</text>
+            <input
+              class="form-input"
+              type="digit"
+              value="{{editingType.price}}"
+              bindinput="onPriceChange"
+              placeholder="如：199"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">时长（天）</text>
+            <input
+              class="form-input"
+              type="number"
+              value="{{editingType.duration}}"
+              bindinput="onDurationChange"
+              placeholder="如：30"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">主题颜色</text>
+            <view class="color-picker">
+              <view
+                class="color-option"
+                style="background: #FF69B4"
+                data-color="#FF69B4"
+                catchtap="selectColor"
+              ></view>
+              <view
+                class="color-option"
+                style="background: #FFD700"
+                data-color="#FFD700"
+                catchtap="selectColor"
+              ></view>
+              <view
+                class="color-option"
+                style="background: #9370DB"
+                data-color="#9370DB"
+                catchtap="selectColor"
+              ></view>
+              <view
+                class="color-option"
+                style="background: #20B2AA"
+                data-color="#20B2AA"
+                catchtap="selectColor"
+              ></view>
+              <view
+                class="color-option {{editingType.color === customColor ? 'active' : ''}}"
+                style="background: {{customColor}}"
+              ></view>
+              <input
+                class="color-input"
+                value="{{customColor}}"
+                bindinput="onCustomColorChange"
+                placeholder="#FFFFFF"
+              />
+            </view>
+          </view>
+        </view>
+
+        <!-- 权益列表 -->
+        <view class="form-section">
+          <view class="form-title">权益列表</view>
+
+          <view class="benefits-form">
+            <view
+              class="benefit-form-item"
+              wx:for="{{editingType.benefits}}"
+              wx:key="category"
+            >
+              <view class="benefit-form-header">
+                <text class="benefit-form-title">权益 {{index + 1}}</text>
+                <text class="benefit-remove" catchtap="removeBenefit" data-index="{{index}}">删除</text>
+              </view>
+
+              <view class="form-item">
+                <text class="form-label">标题</text>
+                <input
+                  class="form-input"
+                  value="{{item.title}}"
+                  bindinput="onBenefitTitleChange"
+                  data-index="{{index}}"
+                  placeholder="如：免费美甲"
+                />
+              </view>
+
+              <view class="form-item">
+                <text class="form-label">描述</text>
+                <input
+                  class="form-input"
+                  value="{{item.description}}"
+                  bindinput="onBenefitDescChange"
+                  data-index="{{index}}"
+                  placeholder="如：每月3次免费纯色美甲"
+                />
+              </view>
+
+              <view class="form-item">
+                <text class="form-label">分类</text>
+                <input
+                  class="form-input"
+                  value="{{item.category}}"
+                  bindinput="onBenefitCategoryChange"
+                  data-index="{{index}}"
+                  placeholder="如：pure_color"
+                />
+              </view>
+
+              <view class="form-item">
+                <text class="form-label">次数</text>
+                <input
+                  class="form-input"
+                  type="number"
+                  value="{{item.count}}"
+                  bindinput="onBenefitCountChange"
+                  data-index="{{index}}"
+                  placeholder="如：3"
+                />
+              </view>
+
+              <view class="form-item">
+                <text class="form-label">单位</text>
+                <input
+                  class="form-input"
+                  value="{{item.unit}}"
+                  bindinput="onBenefitUnitChange"
+                  data-index="{{index}}"
+                  placeholder="如：次"
+                />
+              </view>
+            </view>
+          </view>
+
+          <button class="add-benefit-btn" catchtap="addBenefit">+ 添加权益</button>
+        </view>
+      </scroll-view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel" catchtap="closeModal">取消</button>
+        <button class="modal-btn confirm" catchtap="confirmEdit">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

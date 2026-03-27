@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 图钉主体 - 白色填充 -->
+    <path d="M32 6 C20 6 10 16 10 28 C10 42 32 58 32 58 C32 58 54 42 54 28 C54 16 44 6 32 6 Z" 
+          stroke-width="3.0" fill="#FFFFFF" />
+    
+    <!-- 图钉内部高光区域 -->
+    <ellipse cx="32" cy="24" rx="14" ry="12" 
+             fill="#F5F5F5" stroke="none" />
+    
+    <!-- 图钉中心装饰圆 - 粉色点缀 -->
+    <circle cx="32" cy="28" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="32" cy="28" r="1.5" fill="#FFFFFF" stroke="none" />
+    
+    <!-- 图钉针 -->
+    <line x1="32" y1="58" x2="32" y2="62" 
+          stroke-width="2.5" />
+    
+    <!-- 三个粉色装饰点缀点 -->
+    <circle cx="24" cy="18" r="2.5" fill="#FF69B4" stroke="none" />
+    <circle cx="40" cy="18" r="2.5" fill="#FF69B4" stroke="none" />
+    <circle cx="32" cy="12" r="2.5" fill="#FFB6C1" stroke="none" />
+  </g>
+</svg>

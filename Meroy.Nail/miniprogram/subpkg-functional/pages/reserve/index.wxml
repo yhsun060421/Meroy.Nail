@@ -1,0 +1,117 @@
+<view class="reserve-container">
+  <view class="header">
+    <text class="title">选择预约日期</text>
+    <text class="subtitle">点击日期进行预约</text>
+  </view>
+
+  <view class="calendar">
+    <view class="calendar-header">
+      <view class="calendar-icon-wrapper">
+        <image class="calendar-icon" src="/images/icons-handdrawn/functional/func-calendar.svg" mode="aspectFit" />
+      </view>
+      <text class="month-title">{{year}}年{{month}}月</text>
+      <view class="nav-buttons">
+        <view class="nav-btn prev-btn" bindtap="prevMonth">
+          <text>‹</text>
+        </view>
+        <view class="nav-btn next-btn" bindtap="nextMonth">
+          <text>›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="weekdays">
+      <text class="weekday">日</text>
+      <text class="weekday">一</text>
+      <text class="weekday">二</text>
+      <text class="weekday">三</text>
+      <text class="weekday">四</text>
+      <text class="weekday">五</text>
+      <text class="weekday">六</text>
+    </view>
+
+    <view class="days">
+      <view 
+        wx:for="{{days}}" 
+        wx:key="day"
+        class="day-item {{item.date === selectedDate ? 'selected' : ''}} {{item.disabled ? 'disabled' : ''}} {{item.available && !item.disabled ? 'available' : ''}}"
+        bindtap="selectDate"
+        data-date="{{item.dateStr}}"
+      >
+        <text class="day-number">{{item.day}}</text>
+        <text class="day-status" wx:if="{{item.available && !item.disabled}}">可约</text>
+        <text class="day-status full" wx:elif="{{!item.available && !item.disabled}}">约满</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-card" wx:if="{{selectedDate}}">
+    <view class="info-header">
+      <text class="info-title">{{selectedDate}}</text>
+      <text class="info-status available" wx:if="{{selectedDateAvailable}}">可预约</text>
+      <text class="info-status unavailable" wx:else>已约满</text>
+    </view>
+    
+    <view class="time-selection" wx:if="{{selectedDateAvailable}}">
+      <text class="section-title">选择时间段</text>
+      <text class="time-range">可预约时间：{{startTime}} - {{endTime}}</text>
+      <button class="time-picker-btn" bindtap="showTimePicker">
+        {{selectedTime ? selectedTime : '点击选择时间'}}
+      </button>
+    </view>
+
+    <view class="customer-info" wx:if="{{selectedDateAvailable && selectedTime}}">
+      <text class="section-title">顾客信息</text>
+      <input class="input-field" placeholder="请输入您的姓名" bindinput="inputName" value="{{customerName}}" />
+      <input class="input-field" type="number" placeholder="请输入联系电话" bindinput="inputPhone" value="{{customerPhone}}" />
+      <textarea class="textarea-field" placeholder="备注信息（可选）" bindinput="inputRemark" value="{{customerRemark}}"></textarea>
+    </view>
+
+    <button class="submit-btn" bindtap="submitReservation" wx:if="{{selectedDateAvailable && selectedTime && customerName && customerPhone}}">
+      确认预约
+    </button>
+  </view>
+
+  <!-- 时间选择器弹窗 -->
+  <view class="picker-mask" wx:if="{{showTimePicker}}">
+    <view class="picker-content">
+      <view class="picker-header">
+        <text bindtap="hideTimePicker">取消</text>
+        <text class="confirm" bindtap="confirmTimeSelection">确定</text>
+      </view>
+      <picker-view class="picker-view" value="{{pickerValue}}" bindchange="onTimeChange">
+        <picker-view-column>
+          <view wx:for="{{hours}}" wx:key="*this" class="picker-item">{{item}}时</view>
+        </picker-view-column>
+        <picker-view-column>
+          <view wx:for="{{minutes}}" wx:key="*this" class="picker-item">{{item}}分</view>
+        </picker-view-column>
+      </picker-view>
+    </view>
+  </view>
+
+  <view class="my-appointments" wx:if="{{isLoggedIn}}">
+    <text class="section-title">我的预约</text>
+    <view class="appointment-list">
+      <view class="appointment-item" wx:for="{{myAppointments}}" wx:key="_id">
+        <view class="appointment-date">
+          <text class="date">{{item.date}}</text>
+          <text class="time">{{item.timeSlot}}</text>
+        </view>
+        <view class="appointment-info">
+          <text class="name">{{item.customerName}}</text>
+          <text class="phone">{{item.customerPhone}}</text>
+        </view>
+        <view class="appointment-status {{item.status}}">
+          <text>{{item.status === 'confirmed' ? '已确认' : (item.status === 'cancelled' ? '已取消' : '待确认')}}</text>
+        </view>
+      </view>
+      <text class="no-appointments" wx:if="{{myAppointments.length === 0}}">暂无预约记录</text>
+    </view>
+  </view>
+
+  <view class="login-prompt" wx:else>
+    <text class="prompt-text">登录后即可预约</text>
+    <button class="login-btn" bindtap="goToLogin">去登录</button>
+  </view>
+</view>

@@ -1,0 +1,554 @@
+/* 会员页面 - 粉色弥散渐变风格 */
+.membership-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e8e8e8 100%);
+  padding-bottom: 180rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 粉色弥散背景装饰 */
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120rpx);
+  opacity: 0.4;
+  animation: floatBlob 15s ease-in-out infinite;
+}
+
+.blob-1 {
+  width: 600rpx;
+  height: 600rpx;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.6) 0%, rgba(255, 107, 157, 0.3) 50%, transparent 70%);
+  top: -200rpx;
+  right: -150rpx;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 500rpx;
+  height: 500rpx;
+  background: radial-gradient(circle, rgba(255, 218, 185, 0.5) 0%, rgba(255, 182, 193, 0.25) 50%, transparent 70%);
+  top: 40%;
+  left: -150rpx;
+  animation-delay: 5s;
+}
+
+.blob-3 {
+  width: 550rpx;
+  height: 550rpx;
+  background: radial-gradient(circle, rgba(255, 228, 196, 0.55) 0%, rgba(255, 182, 193, 0.3) 50%, transparent 70%);
+  bottom: 10%;
+  right: -100rpx;
+  animation-delay: 10s;
+}
+
+@keyframes floatBlob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate(40rpx, -50rpx) scale(1.1);
+    opacity: 0.5;
+  }
+  66% {
+    transform: translate(-30rpx, 40rpx) scale(0.95);
+    opacity: 0.35;
+  }
+}
+
+/* 顶部标题区 */
+.header-section {
+  position: relative;
+  z-index: 1;
+  padding: 60rpx 40rpx 30rpx;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  animation: fadeInDown 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #333333;
+  letter-spacing: 1rpx;
+  margin-bottom: 8rpx;
+}
+
+.header-subtitle {
+  font-size: 28rpx;
+  font-weight: 400;
+  color: #666666;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 卡片区 */
+.cards-section {
+  position: relative;
+  z-index: 1;
+  padding: 20rpx 30rpx;
+}
+
+.membership-swiper {
+  height: 1150rpx;
+}
+
+/* 会员卡片样式 - 粉色弥散渐变风格 */
+.membership-card {
+  position: relative;
+  height: 100%;
+  margin: 0 20rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, rgba(255, 245, 247, 0.95) 0%, rgba(248, 230, 240, 0.9) 50%, rgba(255, 224, 240, 0.95) 100%);
+  padding: 50rpx 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 157, 0.15);
+  border: 2rpx solid rgba(255, 182, 193, 0.4);
+  backdrop-filter: blur(20rpx);
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* SVIP卡片特殊样式 - 深色主题 */
+.membership-card.card-svip {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%);
+}
+
+.membership-card.card-svip .type-name,
+.membership-card.card-svip .price-value,
+.membership-card.card-svip .price-symbol,
+.membership-card.card-svip .description-text,
+.membership-card.card-svip .benefit-text {
+  color: #FFFFFF;
+}
+
+.membership-card.card-svip .price-period,
+.membership-card.card-svip .note-text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.membership-card.card-svip .benefit-item.disabled {
+  opacity: 0.2;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(60rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 卡片弥散背景装饰 */
+.card-bg-decoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-blob {
+  position: absolute;
+  width: 500rpx;
+  height: 500rpx;
+  border-radius: 50%;
+  filter: blur(120rpx);
+  opacity: 0.6;
+}
+
+.card-basic .card-blob {
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.7) 0%, rgba(255, 107, 157, 0.4) 50%, transparent 70%);
+  top: -150rpx;
+  right: -150rpx;
+}
+
+.card-vip .card-blob {
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.8) 0%, rgba(255, 107, 157, 0.5) 50%, transparent 70%);
+  top: -150rpx;
+  right: -150rpx;
+}
+
+.card-svip .card-blob {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(255, 182, 193, 0.3) 50%, transparent 70%);
+  top: -150rpx;
+  right: -150rpx;
+}
+
+/* 卡片顶部虚线装饰 */
+.card-top-decoration {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  z-index: 1;
+}
+
+.dashed-line {
+  display: flex;
+  gap: 8rpx;
+}
+
+.dash-item {
+  width: 12rpx;
+  height: 4rpx;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 2rpx;
+}
+
+.card-svip .dash-item {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* 卡片顶部：标签 + 名称 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.member-type {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.type-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+}
+
+/* 会员标签 */
+.member-badge {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-svip .member-badge {
+  background: rgba(61, 61, 61, 0.8);
+}
+
+.badge-text {
+  font-size: 20rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-right: 8rpx;
+}
+
+.card-svip .badge-text {
+  color: #FFFFFF;
+}
+
+.badge-dot {
+  width: 10rpx;
+  height: 10rpx;
+  background: #8BC34A;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* 价格区 */
+.price-section {
+  margin-bottom: 30rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.current-price {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 8rpx;
+}
+
+.price-symbol {
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  margin-right: 4rpx;
+}
+
+.price-value {
+  font-size: 80rpx;
+  color: #333333;
+  font-weight: 600;
+  margin-right: 8rpx;
+  line-height: 1;
+}
+
+.price-period {
+  font-size: 22rpx;
+  color: #888888;
+}
+
+.billing-note {
+  margin-bottom: 8rpx;
+}
+
+.note-text {
+  font-size: 22rpx;
+  color: #888888;
+}
+
+.save-badge {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #f787ca 0%, #fba4e6 100%);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-top: 8rpx;
+}
+
+.save-text {
+  font-size: 20rpx;
+  color: #333333;
+  font-weight: 600;
+}
+
+/* 描述文字 */
+.description-section {
+  margin-bottom: 32rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.description-text {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.6;
+  display: block;
+}
+
+/* 权益区 */
+.benefits-section {
+  margin-bottom: 40rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.benefit-item.disabled {
+  opacity: 0.3;
+}
+
+.benefit-icon {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 14rpx;
+  font-size: 18rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 2rpx;
+}
+
+.benefit-icon.checked {
+  background: #8BC34A;
+  color: #FFFFFF;
+}
+
+.benefit-icon.unchecked {
+  background: #E0E0E0;
+  color: #999999;
+}
+
+.benefit-text {
+  font-size: 26rpx;
+  color: #333333;
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.action-btn {
+  width: 100%;
+  height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.action-btn:active {
+  transform: scale(0.96);
+}
+
+.action-btn.primary {
+  background: #FFFFFF;
+  color: #333333;
+  box-shadow:
+    0 8rpx 24rpx rgba(0, 0, 0, 0.12),
+    0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-svip .action-btn.primary {
+  background: #FFFFFF;
+  color: #333333;
+}
+
+/* 底部说明区 */
+.footer-section {
+  position: relative;
+  z-index: 1;
+  padding: 30rpx 30rpx;
+  margin-top: 20rpx;
+}
+
+.footer-tips {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28rpx;
+  padding: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 157, 0.1);
+}
+
+.tip-item {
+  display: flex;
+  align-items: center;
+}
+
+.tip-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 12rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 22rpx;
+  color: #666666;
+  line-height: 1.5;
+}
+
+/* Swiper指示器样式优化 */
+.membership-swiper wx-swiper .wx-swiper-dots {
+  bottom: 20rpx;
+}
+
+/* 骨架屏样式 */
+.skeleton-card {
+  height: 1000rpx;
+  margin: 0 20rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, rgba(255, 245, 247, 0.95) 0%, rgba(248, 230, 240, 0.9) 50%, rgba(255, 224, 240, 0.95) 100%);
+  padding: 50rpx 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(255, 107, 157, 0.15);
+  border: 2rpx solid rgba(255, 182, 193, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.skeleton-header {
+  width: 200rpx;
+  height: 40rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 20rpx;
+}
+
+.skeleton-price {
+  width: 300rpx;
+  height: 80rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 40rpx;
+}
+
+.skeleton-line {
+  width: 100%;
+  height: 30rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 15rpx;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-btn {
+  width: 100%;
+  height: 92rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 46rpx;
+  margin-top: auto;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}

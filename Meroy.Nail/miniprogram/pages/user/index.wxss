@@ -1,0 +1,812 @@
+/* user/index.wxss - 我的页面样式 - 弥散渐变风格 */
+
+.user-container {
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  padding-bottom: 120rpx;
+  background: var(--bg-gradient);
+  display: flex;
+  flex-direction: column;
+}
+
+.user-header-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.user-header-card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+}
+
+.user-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 128rpx;
+  height: 128rpx;
+  border: 6rpx solid white;
+  box-shadow: var(--shadow-card);
+  margin-bottom: var(--spacing-md);
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.user-nickname {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-lg);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.user-badge.badge-admin {
+  background: var(--bg-gradient-purple);
+  color: white;
+}
+
+.user-badge.badge-user {
+  background: var(--bg-gradient-pink);
+  color: white;
+}
+
+.badge-icon {
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.badge-text {
+  font-size: 24rpx;
+}
+
+.login-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+.brand-name {
+  font-size: 48rpx;
+  font-weight: 700;
+  background: var(--bg-gradient-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.login-subtitle {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-btn {
+  width: 480rpx;
+  height: 88rpx;
+  font-size: 32rpx;
+}
+
+.info-notice {
+  width: 100%;
+  padding: 20rpx 24rpx;
+  background: rgba(255, 182, 193, 0.15);
+  border-radius: 16rpx;
+  margin-bottom: var(--spacing-lg);
+  border: 2rpx solid rgba(255, 107, 157, 0.2);
+}
+
+.notice-text {
+  font-size: 26rpx;
+  color: var(--color-pink-accent);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.avatar-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.avatar-btn {
+  width: 160rpx;
+  height: 160rpx;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.avatar-btn.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  border: 6rpx solid white;
+  box-shadow: var(--shadow-card);
+  border-radius: 50%;
+}
+
+.avatar-btn:active .avatar-preview {
+  transform: scale(0.95);
+}
+
+.setup-tip {
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-sm);
+}
+
+.nickname-input-wrapper {
+  width: 100%;
+  padding: 0 10rpx;
+  box-sizing: border-box;
+  margin-bottom: var(--spacing-lg);
+}
+
+.nickname-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.setup-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  font-size: 28rpx;
+}
+
+.membership-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.membership-card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+}
+
+.membership-card:active {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.membership-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.membership-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.title-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.arrow-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.membership-type-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-card);
+}
+
+.membership-type-name {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: white;
+}
+
+.membership-status {
+  padding: 8rpx 20rpx;
+  border-radius: var(--radius-sm);
+  font-size: 24rpx;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.membership-status.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #4CAF50;
+}
+
+.membership-expire {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-pink-light);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.expire-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.expire-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.nail-usage-section {
+  margin-bottom: var(--spacing-md);
+}
+
+.usage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.usage-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.usage-count {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--color-pink-accent);
+}
+
+.usage-tip {
+  display: block;
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-xs);
+  text-align: center;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-pink-light);
+  border-radius: var(--radius-md);
+}
+
+.benefit-check {
+  width: 32rpx;
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.benefit-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  flex: 1;
+}
+
+.membership-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-xl) 0;
+}
+
+.empty-icon {
+  width: 120rpx;
+  height: 120rpx;
+  opacity: 0.5;
+  margin-bottom: var(--spacing-md);
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.cta-button {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--bg-gradient-pink);
+  border-radius: var(--radius-lg);
+}
+
+.cta-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: white;
+}
+
+.menu-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.menu-card {
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+}
+
+.menu-item:active {
+  background: var(--color-pink-light);
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  flex: 1;
+}
+
+.menu-icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.menu-text {
+  font-size: 32rpx;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.menu-arrow {
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.admin-entry {
+  position: relative;
+}
+
+.menu-text-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.admin-entry .menu-text {
+  color: var(--color-pink-accent);
+  font-weight: 600;
+}
+
+.logout-item .menu-text {
+  color: #FF4444;
+}
+
+.divider {
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+  margin: var(--spacing-xs) var(--spacing-md);
+}
+
+.features-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-md);
+}
+
+.feature-card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.feature-card:active {
+  box-shadow: var(--shadow-card-hover);
+}
+
+.feature-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: var(--spacing-sm);
+}
+
+.feature-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.feature-desc {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* 微信原生登录弹窗样式 */
+.login-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  animation: fadeIn 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.modal-content.wechat-style {
+  position: relative;
+  width: 100%;
+  max-height: 85vh;
+  background: #f7f7f7;
+  border-radius: 24rpx 24rpx 0 0;
+  animation: slideUp 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 32rpx 24rpx;
+  background: white;
+  border-radius: 24rpx 24rpx 0 0;
+}
+
+.modal-brand {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.brand-logo {
+  width: 56rpx;
+  height: 56rpx;
+}
+
+.brand-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-close {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #999;
+}
+
+.modal-body {
+  padding: 32rpx;
+  padding-bottom: 64rpx;
+  background: white;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+}
+
+.nickname-section {
+  margin-bottom: 0;
+}
+
+.auth-title {
+  text-align: center;
+  margin-bottom: 32rpx;
+  flex-shrink: 0;
+}
+
+.title-main {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.title-sub {
+  display: block;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 48rpx;
+}
+
+.avatar-select-btn {
+  width: 160rpx;
+  height: 160rpx;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 160rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.avatar-select-btn::after {
+  border: none;
+}
+
+.avatar-select-btn.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selected-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.upload-text {
+  font-size: 28rpx;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-weight: 500;
+  margin-top: 16rpx;
+}
+
+.nickname-section {
+  margin-bottom: 48rpx;
+}
+
+.nickname-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f7f7f7;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+}
+
+.nickname-label {
+  font-size: 32rpx;
+  color: #333;
+  margin-right: 24rpx;
+  white-space: nowrap;
+}
+
+.nickname-input-wechat {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+}
+
+.wechat-login-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FF1493 100%);
+  color: white;
+  font-size: 34rpx;
+  font-weight: 600;
+  border-radius: 16rpx;
+  border: none;
+  margin-bottom: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 30;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wechat-login-btn::after {
+  border: none;
+}
+
+.wechat-login-btn:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.wechat-login-btn[disabled] {
+  background: linear-gradient(135deg, #E8E8E8 0%, #D1D1D1 50%, #BEBEBE 100%);
+  color: #999;
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.wechat-login-btn.btn-disabled {
+  background: linear-gradient(135deg, #E8E8E8 0%, #D1D1D1 50%, #BEBEBE 100%);
+  color: #999;
+  box-shadow: none;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wechat-login-btn-hover {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+
+
+
+
+.notice-bottom {
+  text-align: center;
+  padding: 0 16rpx;
+}
+
+.notice-text-bottom {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* 会员信息加载骨架屏 */
+.membership-loading {
+  padding: 32rpx;
+}
+
+.loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.skeleton-line {
+  height: 32rpx;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 16rpx;
+}
+
+.skeleton-line.long {
+  width: 80%;
+}
+
+.skeleton-line.medium {
+  width: 60%;
+}
+
+.skeleton-line.short {
+  width: 40%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+

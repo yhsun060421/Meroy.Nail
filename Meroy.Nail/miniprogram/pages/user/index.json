@@ -1,0 +1,8 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "我的",
+  "navigationBarBackgroundColor": "#FFB6C1",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#FFF0F5",
+  "enablePullDownRefresh": false
+}

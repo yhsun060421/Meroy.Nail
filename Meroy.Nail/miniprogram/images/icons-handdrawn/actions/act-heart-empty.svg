@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pinkDot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFB6C1" />
+      <stop offset="100%" style="stop-color:#FF69B4" />
+    </radialGradient>
+  </defs>
+  <g stroke="#333333" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 空心心形轮廓 - 无填充或极浅 -->
+    <path d="M32 56 C32 56 8 40 8 24 C8 16 14 10 22 10 C28 10 32 16 32 16 C32 16 36 10 42 10 C50 10 56 16 56 24 C56 40 32 56 32 56 Z" 
+          stroke-width="3.0" fill="none" />
+    
+    <!-- 心形内部极浅填充 -->
+    <path d="M32 52 C32 52 12 38 12 24 C12 18 16 14 22 14 C26 14 30 18 32 18 C34 18 38 14 42 14 C48 14 52 18 52 24 C52 38 32 52 32 52 Z" 
+          fill="#FFC0CB" fill-opacity="0.1" stroke="none" />
+    
+    <!-- 顶部高光装饰 -->
+    <ellipse cx="22" cy="18" rx="6" ry="4" fill="#FFFFFF" fill-opacity="0.4" stroke="none" />
+    <ellipse cx="42" cy="18" rx="6" ry="4" fill="#FFFFFF" fill-opacity="0.4" stroke="none" />
+    
+    <!-- 内部粉色装饰点缀点 -->
+    <circle cx="24" cy="28" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="24" cy="28" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="40" cy="28" r="4" fill="url(#pinkDot)" stroke="#333333" stroke-width="2.5" />
+    <circle cx="40" cy="28" r="1.5" fill="#FFFFFF" fill-opacity="0.8" stroke="none" />
+    
+    <circle cx="32" cy="44" r="3" fill="#FFB6C1" stroke="#333333" stroke-width="2.0" />
+    <circle cx="32" cy="44" r="1" fill="#FFFFFF" fill-opacity="0.7" stroke="none" />
+    
+    <!-- 边缘小装饰点缀点 -->
+    <circle cx="16" cy="24" r="2" fill="#FFB6C1" stroke="none" />
+    <circle cx="48" cy="24" r="2" fill="#FFB6C1" stroke="none" />
+  </g>
+</svg>

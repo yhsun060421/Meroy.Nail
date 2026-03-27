@@ -1,0 +1,229 @@
+<!-- 会员类型管理页面 -->
+<view class="types-container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left" bindtap="goBack">
+      <text class="back-icon">✕</text>
+      <text class="back-text">返回</text>
+    </view>
+    <text class="page-title">会员类型管理</text>
+    <view class="header-right"></view>
+  </view>
+
+  <!-- 说明 -->
+  <view class="info-section">
+    <view class="info-card">
+      <text class="info-icon">💡</text>
+      <text class="info-text">管理会员类型，增删改后自动同步到前端展示</text>
+    </view>
+  </view>
+
+  <!-- 会员类型列表 -->
+  <view class="types-list">
+    <view
+      class="type-card"
+      wx:for="{{membershipTypes}}"
+      wx:key="type"
+    >
+      <view class="card-header">
+        <view class="type-badge" style="background: {{item.type === 'yearly_super' ? '#2a2a2a' : 'linear-gradient(145deg, #faf8f3 0%, #f5edd9 100%)'}}">
+          <text class="badge-type" style="color: {{item.type === 'yearly_super' ? '#FFFFFF' : '#333333'}}">{{item.name}}</text>
+        </view>
+        <view class="card-actions">
+          <view class="action-btn edit" catchtap="editType" data-index="{{index}}">
+            <text class="btn-icon">✏️</text>
+            <text>编辑</text>
+          </view>
+          <view class="action-btn delete" catchtap="deleteType" data-index="{{index}}" wx:if="{{item.type !== 'none'}}">
+            <text class="btn-icon">🗑️</text>
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card-info-row">
+        <text class="info-label">类型代码：</text>
+        <text class="info-value">{{item.type}}</text>
+      </view>
+
+      <view class="card-preview">
+        <view class="preview-label">价格：</view>
+        <view class="preview-content">
+          <text class="preview-price">¥{{item.displayPrice || item.price}}</text>
+          <text class="preview-period">/{{item.period}}</text>
+        </view>
+      </view>
+
+      <view class="benefits-preview">
+        <view class="preview-label">权益预览（前3项）：</view>
+        <view class="benefits-mini">
+          <view class="benefit-mini" wx:for="{{item.benefits}}" wx:for-item="benefit" wx:for-index="bidx" wx:key="index" wx:if="{{bidx < 3}}">
+            <view class="mini-icon {{benefit.included ? 'checked' : 'unchecked'}}">{{benefit.included ? '✓' : '✗'}}</view>
+            <text class="mini-text">{{benefit.text}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 添加新类型按钮 -->
+    <view class="add-type-card" catchtap="addNewType">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加新会员类型</text>
+    </view>
+  </view>
+
+  <!-- 编辑弹窗 -->
+  <view class="edit-modal" wx:if="{{showEditModal && editingType}}">
+    <view class="modal-mask" catchtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{isNewType ? '添加会员类型' : '编辑会员类型'}}</text>
+        <text class="modal-close" catchtap="closeModal">✕</text>
+      </view>
+
+      <scroll-view scroll-y class="modal-body">
+        <!-- 基本信息 -->
+        <view class="form-section">
+          <view class="section-title">基本信息</view>
+
+          <view class="form-item">
+            <text class="form-label">类型代码（唯一标识）</text>
+            <input
+              class="form-input"
+              value="{{editingType.type || ''}}"
+              bindinput="onTypeCodeChange"
+              placeholder="如：monthly_vip"
+            />
+            <text class="form-hint">用于系统识别，建议使用英文下划线格式</text>
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">会员名称</text>
+            <input
+              class="form-input"
+              value="{{editingType.name || ''}}"
+              bindinput="onNameChange"
+              placeholder="如：月会员"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">价格</text>
+            <input
+              class="form-input"
+              type="digit"
+              value="{{editingType.price || 0}}"
+              bindinput="onPriceChange"
+              placeholder="如：99"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">显示价格（可选）</text>
+            <input
+              class="form-input"
+              type="digit"
+              value="{{editingType.displayPrice || ''}}"
+              bindinput="onDisplayPriceChange"
+              placeholder="留空则使用价格"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">计费周期</text>
+            <input
+              class="form-input"
+              value="{{editingType.period || ''}}"
+              bindinput="onPeriodChange"
+              placeholder="如：月 / 年"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">原价（划线价）</text>
+            <input
+              class="form-input"
+              type="digit"
+              value="{{editingType.originalPrice || ''}}"
+              bindinput="onOriginalPriceChange"
+              placeholder="如：199"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">标签</text>
+            <input
+              class="form-input"
+              value="{{editingType.badge || ''}}"
+              bindinput="onBadgeChange"
+              placeholder="如：推荐 / 超值"
+            />
+          </view>
+
+          <view class="form-item">
+            <text class="form-label">描述</text>
+            <textarea
+              class="form-textarea"
+              value="{{editingType.description || ''}}"
+              bindinput="onDescriptionChange"
+              placeholder="输入会员描述..."
+              maxlength="200"
+            />
+          </view>
+        </view>
+
+        <!-- 权益列表 -->
+        <view class="form-section">
+          <view class="section-title">
+            <text>权益列表</text>
+            <button class="add-benefit-btn" catchtap="addBenefit">+ 添加权益</button>
+          </view>
+
+          <view class="benefits-form">
+            <view
+              class="benefit-form-item"
+              wx:for="{{editingType.benefits}}"
+              wx:for-item="benefit"
+              wx:key="index"
+            >
+              <view class="benefit-header">
+                <text class="benefit-number">权益 {{index + 1}}</text>
+                <text class="benefit-delete" catchtap="removeBenefit" data-index="{{index}}">删除</text>
+              </view>
+
+              <view class="form-row">
+                <view class="form-item half">
+                  <text class="form-label">权益内容</text>
+                  <input
+                    class="form-input"
+                    value="{{benefit.text || ''}}"
+                    bindinput="onBenefitTextChange"
+                    data-index="{{index}}"
+                    placeholder="如：在线预约服务"
+                  />
+                </view>
+                <view class="form-item half">
+                  <text class="form-label">是否包含</text>
+                  <view class="switch-container">
+                    <switch
+                      checked="{{benefit.included !== false}}"
+                      bindchange="onBenefitIncludedChange"
+                      data-index="{{index}}"
+                      color="#FF6B9D"
+                    />
+                    <text class="switch-label">{{benefit.included !== false ? '是' : '否'}}</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <view class="modal-footer">
+        <button class="modal-btn cancel" catchtap="closeModal">取消</button>
+        <button class="modal-btn confirm" catchtap="confirmEdit">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
